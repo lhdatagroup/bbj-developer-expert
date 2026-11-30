@@ -21,7 +21,7 @@ Caracteristicas BBj verificadas por documentacion oficial BASIS o por evidencia 
 | `REMOVE (canal,KEY=clave$,DOM=linea)` para borrar un solo registro de un archivo keyed | 22.14 | codigo del usuario; flujo completo OK, sin prueba dedicada | ACT155.bbj 4520 | Clave completa del registro leido (`CLAVE$`) |
 | `ENTER ...,ERR=*next` para parametros opcionales (clave de 14 caracteres en `LLAMADA$`) | 22.14 | probada en servidor | ACT150.bbj / ACT155.bbj | Sin parametro el programa pide la clave |
 
-| Hook `Stop` en Windows: `python -c` con `os.path.expanduser('~/.claude/skills/...')`, barras normales y `os.path.isfile(p) and runpy.run_path(...)` | Windows 11, Python 3.14 | probada en la maquina del usuario | `~/.claude/settings.json` | Con rutas de Windows escritas con barras invertidas el JSON generado por un script se dana (`` y `	` pasan a ser caracteres de control). El `isfile` evita un error en cada respuesta si la skill aun no esta instalada |
+| Hook `Stop` en Windows: `python -c` con `os.path.expanduser('~/.claude/skills/...')`, barras normales y `os.path.isfile(p) and runpy.run_path(...)` | Windows 11, Python 3.14 | probada en la maquina del usuario | `~/.claude/settings.json` | Con rutas de Windows escritas con barras invertidas el JSON generado por un script se dana (`\b` y `\t` pasan a ser caracteres de control). El `isfile` evita un error en cada respuesta si la skill aun no esta instalada |
 
 ## Politica
 - No promover una hipotesis a capacidad verificada sin fuente confiable.
