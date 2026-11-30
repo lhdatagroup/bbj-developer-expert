@@ -18,6 +18,9 @@ Caracteristicas BBj verificadas por documentacion oficial BASIS o por evidencia 
 | `GEXCEL.bbj` (Apache POI HSSF) para generar `.xls` desde un MKEYED con plantilla `DIM CAMPOS$:PLA$` | 22.14 | probada en servidor | MAE330 31030 | `LLAVE__` no se exporta; reintentar si `SALXLS=1` |
 | `java.awt.Desktop@.getDesktop().open(new java.io.File@(ruta))` para abrir el Excel generado | 22.14 | probada en servidor | MAE330 31065-31070 | Abre en la maquina del usuario |
 
+| `REMOVE (canal,KEY=clave$,DOM=linea)` para borrar un solo registro de un archivo keyed | 22.14 | codigo del usuario; flujo completo OK, sin prueba dedicada | ACT155.bbj 4520 | Clave completa del registro leido (`CLAVE$`) |
+| `ENTER ...,ERR=*next` para parametros opcionales (clave de 14 caracteres en `LLAMADA$`) | 22.14 | probada en servidor | ACT150.bbj / ACT155.bbj | Sin parametro el programa pide la clave |
+
 ## Politica
 - No promover una hipotesis a capacidad verificada sin fuente confiable.
 - Distinguir claramente evidencia de codigo vs documentacion oficial.

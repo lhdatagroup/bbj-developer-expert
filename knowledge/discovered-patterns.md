@@ -16,6 +16,8 @@ Indice de patrones detectados en programas de referencia.
 | Excel real con GEXCEL.bbj: temporal MKEYED con plantilla, WRITE por fila, CLOSE PRN, GEXCEL, abrir con Desktop | patron observado | programa de remuneraciones (referencia), MAE330 21000-21050, 30920-30950, 31000-31075 | probado en servidor, OK | alta | references/metacaracter-to-graphic-simple.md |
 | Mantenedor sin periodo: se quitan el combo de periodo y GPERIODO del encabezado | patron observado | MAE340 (conversion) | 2da conversion; probado en servidor | media | references/metacaracter-to-graphic-simple.md |
 | Codigo inexistente en un maestro -> alta directa con CALL al programa de alta (sin boton Crear) | patron observado | MAE330 0925, MAE340 0535 | MAE330 probado antes en ADQ160/MAE420; MAE340 probado en servidor | alta | references/metacaracter-to-graphic-simple.md |
+| Programa de metacaracter que recibe la clave por parametro (`LLAMADA$`) o la pide como el original; con parametro sale al terminar | patron observado | ACT150.bbj, ACT155.bbj, PRO240.bbj 3079-3085 | probado en servidor | alta | references/sales-integration-defontana.md |
+| Tabla de equivalencias en el Node, por empresa y llenada a mano, para codigos que Defontana no entrega en un catalogo | patron observado | tipo_documento_referencia_defontana (Node) | probado con emision real | alta | references/sales-integration-defontana.md |
 
 ## Tipos permitidos
 - patron observado

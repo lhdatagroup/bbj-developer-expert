@@ -27,6 +27,12 @@ Registrar solo convenciones confirmadas por el usuario o con evidencia suficient
 | Al convertir, se corrigen los defectos del original (saltos rotos, rotulos y ortografia), avisando en la propuesta; los datos y formatos de archivo no se tocan | confirmada | Respuesta del usuario (MAE340) | Conversacion |
 | Si el programa convertido no tenia Excel, se agrega con el patron GEXCEL para llevar consistencia | confirmada | Respuesta del usuario (MAE340) | Conversacion |
 | Un mantenedor sin periodo no lleva combo de periodo en la pantalla | confirmada | Respuesta del usuario (MAE340) | Conversacion |
+| Ante un fallo de pantalla BBj, probar primero el salto minimo (p. ej. `GOTO` directo a la linea del INPUT) antes de reescribir o poner logs a ciegas | confirmada | Arreglo manual del usuario en ACT150.bbj/ACT155.bbj (2026-11) | Conversacion |
+| Una pregunta del usuario no es una orden de editar: explicar la causa y esperar | confirmada | Correccion del usuario (2026-11-29) | Conversacion |
+| Al recibir archivos nuevos del usuario, hacer un commit con el original ANTES de editar | confirmada | Regla del usuario (2026-11-28) | Conversacion |
+| Citar el nombre completo del programa, con o sin extension: `ACT150` y `ACT150.bbj` son programas distintos | confirmada | Regla del usuario (2026-11-28) | Conversacion |
+| Commits sin linea Co-Authored-By de Claude; en el repo Node compartido, mensaje en una linea con emoji, sin dos puntos, parentesis ni asteriscos | confirmada | Regla del usuario (2026-11) | Conversacion |
+| Nunca abrir ni tocar el `.env` de un proyecto Node | confirmada | Regla del usuario (2026-11) | Conversacion |
 
 ## Convenciones pendientes de confirmar
 | Tema | Hipotesis | Que falta confirmar |
