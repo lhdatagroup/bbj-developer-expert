@@ -40,3 +40,10 @@ Origen: revisión de `integracion.bbj`, `DAIRE_ERP.bbj`, `DAIRE_ERP_LOGIN.bbj` y
 - Revisar timeout y reintento ante 401 (token vencido). *(verificar si `BBWebClient` expone timeout en la versión del entorno)*
 - Construir JSON concatenando strings exige escapar también en credenciales (`DAIRE_ERP_LOGIN.bbj` 28). Preferir `org.json.JSONObject` (ya usado en el login) para construir y parsear.
 - El header `Acces-Control-Allow-Origin` es de respuesta (y está mal escrito); no aporta en un request.
+
+## Pantallas de metacaracter: INPUT, F1 y saltos (confirmado en ACT150.bbj y ACT155.bbj, 2026-11)
+- **F1 para volver a un INPUT**: saltar DIRECTO a la linea del INPUT (`GOTO 0910`) y no a un `REM` intermedio (`GOTO 0900`). Saltando al `REM` el INPUT del periodo no esperaba la tecla: la pantalla se redibujaba y avanzaba sola. Costo 4 rondas de diagnostico. Ante un fallo de pantalla, probar primero ese salto minimo antes de reescribir o poner logs.
+- **Lista de salto por valor** `(""=linea,LEN=0,6)` copiada de `PRO240.bbj` NO funciono en `ACT150.bbj` ni `ACT155.bbj`. Se dejo el INPUT original en UNA sola linea: `... IF CTL>0 THEN IF CTL=1 THEN GOTO 10700 ELSE GOTO 0910 ELSE GOTO 0914`.
+- **GOTO / destino de INPUT a una linea inexistente**: BBj sigue en la siguiente linea que exista (dicho por el usuario y confirmado). Caso real: `"E"=4400` en `ACT155.bbj` 4010 (no existia) caia en 4500 y la rutina de eliminacion borraba TODAS las referencias del comprobante. Revisar con `tools/check_bbj_numbering.py`: un salto roto puede "funcionar" por casualidad.
+- **`ENTER ...,ERR=*next`** permite agregar parametros opcionales a un programa que ya se llamaba sin ellos (`LLAMADA$` con la clave de 14 caracteres en `ACT150.bbj` / `ACT155.bbj`); sin el parametro el programa pide la clave como antes.
+- **Borrar un solo registro de un archivo keyed**: `REMOVE (canal,KEY=CLAVE$,DOM=linea)` con la clave completa del registro elegido (la que dejo la lectura previa). No recorrer el archivo con `READ`/`REMOVE` por prefijo: borra todos los que comparten el prefijo. *(sin prueba dedicada de la eliminacion individual; el flujo completo funciono segun el usuario)*

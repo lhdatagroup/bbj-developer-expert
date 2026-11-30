@@ -52,7 +52,7 @@ Severidad según lectura estática; ninguno se ejecutó contra el servidor.
 
 **Altos**
 5. `PRO240 9510/9520` retornan sin asignar `ESTADO_API`; 3643 lo evalúa -> error por variable no asignada para tipos distintos de 01/11.
-6. Las ediciones de dirección/ciudad/mail/giro/comuna de PRO240 (3200-3570) y el modo "por observación" (OPCION=2) se pierden en la ruta API: `integracion` relee MAEANAL y no recibe `MATANA$` ni `OPCION`.
+6. Las ediciones de dirección/ciudad/mail/giro/comuna de PRO240 (3200-3570) y el modo "por observación" (OPCION=2) se pierden en la ruta API *(el modo por observacion QUEDO RESUELTO el 2026-11-30; ver la seccion nueva al final)*: `integracion` relee MAEANAL y no recibe `MATANA$` ni `OPCION`.
 7. Credenciales y URL en el código (`DAIRE_ERP cargarConfigNode`, defaults de `DAIRE_ERP_LOGIN`): un usuario y una clave fijos (no se reproducen aqui). Además `logCurlRequest` imprime el Bearer y el payload completo.
 8. Sin control de reenvío: no se revisa `ESTADO$="3"` antes de enviar; el usuario puede disparar dos veces.
 9. Canales `VTAEFAC/VTAGFAC/MAEANAL/MAELIST` no se cierran en rutas de error (`GOTO 9000` salta el 0130).
@@ -70,3 +70,26 @@ Severidad según lectura estática; ninguno se ejecutó contra el servidor.
 - Contrato JSON exacto que espera el Node (¿`numero_lh` es 14 chars o el folio?, ¿qué devuelve en éxito?).
 - Versión de BBj del servidor y si PRO240 corre en caracteres o GUI.
 - ¿Defontana calcula el IVA (no se envía `TIVA`)?
+
+## Emision por observacion y referencias (probado 2026-11-30)
+Flujo completo desde `PRO240.bbj` funcionando con todas las variantes pedidas por el negocio (BBj, Node y Defontana).
+
+**Menu "TIPO DE D.T.E." de PRO240.bbj**: 1 = emision por producto (como siempre); 2 = por observacion (lineas escritas con cantidad y neto; los productos igual se guardan); 3 = `ACT150.bbj` (ingresa la observacion); 4 = `ACT155.bbj` (mantencion de referencias, aplica a ambas emisiones). `PRO240.bbj` 9540 pasa `OPCION` a `integracion.bbj`, que lo recibe como `OPCION_EMI`.
+
+**Claves y archivos**
+- Clave nueva = periodo `AAAAMM` + comprobante de 8 digitos (14 caracteres); la antigua `"01"+tipo+folio(10)` solo existe DESPUES de emitir, por eso `ACT150.bbj` y `ACT155.bbj` usan la nueva.
+- `VTAOFAC` (observaciones) LLEVA periodo: `"VTAOFAC"+APER$`, p. ej. `VTAOFAC.26`; clave = clave(14)+glosa(2); campos `UNIDAD, OB1$..OB4$, NETO, OB5$`. `ACT150.bbj` abria `VTAOFAC` sin periodo mientras `integracion.bbj` leia `VTAOFAC.26`: "observaciones leidas=0" y error 997. Corregido.
+- `VTAEREF` (referencias) NO lleva periodo; clave = clave(14)+secuencia(2); campos `TIPO$, REFERE$, FECREF$ (aaaa-mm-dd), OBSE$, DSII$`.
+- `TIPO$` de la referencia viene de `MAEFELE` con clave `"46"+codigo` (p. ej. `4618`); `integracion.bbj` 2714 manda solo los 2 ultimos digitos (`RAW_IN$(3)`).
+
+**Observaciones (opcion 2)**
+- `integracion.bbj` 2650-2692 las lee; error 997 si no hay observaciones o si su neto no suma el del comprobante (tolerancia $1).
+- Cada observacion sale a Defontana como linea del producto generico `OBSERVACION` (el Node lo crea como servicio). En el PDF aparece "OBSERVACION Observacion" y debajo "Comentario: texto": el rotulo "Comentario:" lo imprime el PDF de Defontana a partir de `comment`, NO es codigo nuestro. Mandar el texto solo como nombre de la linea hizo que se perdiera el texto: revertido.
+- El detalle de productos que guarda el Node (`VentaDteDetalle`, stock) no cambia: la observacion solo cambia lo que se EMITE.
+
+**Referencias (opciones 1 y 2)**: `SaveSale.attachedDocuments` = `{date, documentTypeId, folio, reason}` (`integracion.bbj` 2700-2752, payload en 2619-2621).
+- `documentTypeId` NO es el `code` de `GetDocumentInfo` (`FVAELECT`, suposicion erronea): es el codigo de documento asociado de Defontana.
+- Lista confirmada por el soporte de Defontana: 50 Guia de despacho, 52 Guia de despacho electronica, 801 Orden de compra, 802 Nota de pedido, 803 Contrato, 804 Resolucion, 807 DUS, 808 B/L, 809 AWB, 810 MIC/DTA, 811 Carta de porte, 812 Resolucion SNA, 813 Pasaporte, 820 Cod. inscrip. reg. acuerdos pzo. pago exc.; y con letras CEC, CIF, EM, EP, GRN, HAS, HES, HEP, ICS, LT, NRB, OST, OV, PF, SEN, SUC, UDP, CON, HEM (FIN figura para O. de compra).
+- Probados con emision real: 801 y 802 aceptados y visibles en el PDF. **Rechazados por Defontana ("no existe")**: 33 (factura) y 61 (nota de credito); por la lista tampoco sirven 56 (nota de debito) ni 39 (boleta).
+- Tabla del Node (base `integracion`): `tipo_documento_referencia_defontana`, una fila por empresa, equivalencia `codigo_lh` -> `codigo_defontana`; solo cuentan las filas con `activo=1` (`maestros.traduccion.js buscarReferencia`). Se llena a mano; sin equivalencia o con mas de una activa el Node rechaza (202). Equivalencias cargadas: 18->801, 19->802, 20->803, 12->52. En MySQL Workbench el modo seguro (error 1175) exige una columna clave en el `WHERE` de un `UPDATE`.
+- Una emision rechazada por tipo inexistente NO crea factura (queda ERROR, `emitida=false`) y se puede reintentar el mismo comprobante; una emision exitosa consume la factura y luego el Node responde "ya registrada" (usar comprobante nuevo).
