@@ -32,3 +32,4 @@ El responsable revisa el PR: si la nota es correcta, la incorpora a su archivo d
 
 ## Si falla
 Sin red, sin permisos de escritura o sin remoto: usar `--no-push` (queda el commit local en la rama) e informar al usuario. No intentar otras vias.
+- Si la rama de aprendizaje ya fue unida por PR en GitHub, `git push origin master` es rechazado: hacer `git fetch` y `git merge --ff-only origin/master`.
