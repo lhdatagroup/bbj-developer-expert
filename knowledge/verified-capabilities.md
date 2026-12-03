@@ -22,6 +22,9 @@ Caracteristicas BBj verificadas por documentacion oficial BASIS o por evidencia 
 | `ENTER ...,ERR=*next` para parametros opcionales (clave de 14 caracteres en `LLAMADA$`) | 22.14 | probada en servidor | ACT150.bbj / ACT155.bbj | Sin parametro el programa pide la clave |
 
 | Hook `Stop` en Windows: `python -c` con `os.path.expanduser('~/.claude/skills/...')`, barras normales y `os.path.isfile(p) and runpy.run_path(...)` | Windows 11, Python 3.14 | probada en la maquina del usuario | `~/.claude/settings.json` | Con rutas de Windows escritas con barras invertidas el JSON generado por un script se dana (`\b` y `\t` pasan a ser caracteres de control). El `isfile` evita un error en cada respuesta si la skill aun no esta instalada |
+| Volcar un JSON largo al log por trozos con `FOR ... STEP 300` y corte del ultimo trozo | 22.14 | probado en servidor | Uso real del usuario (2026-11-30) | Detalle en references/bbj-pitfalls.md |
+| Emision de una guia de despacho al ERP (caso traslado, 1 linea) con valores supuestos | n/a (integracion) | probado en servidor | Emision real aceptada (2026-11-30) | Que lo acepte no prueba que los valores sean correctos; ver references/sales-integration-defontana.md |
+| Descarga en el servidor del PDF de una guia con los servicios de factura | n/a (integracion) | probado en servidor | Descarga real (2026-11-30) | La copia al PC desde el menu queda sin verificar |
 
 ## Politica
 - No promover una hipotesis a capacidad verificada sin fuente confiable.
