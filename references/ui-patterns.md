@@ -50,3 +50,10 @@ Poner la fila de totales dentro de la grilla la mezcla con el orden por columna.
 
 ### Iconos de botones de menu
 `img=SysGui!.getImageManager().loadImageFromFile("NOMBRE.bmp")` y `boton!.setImage(img!)`. Si el nombre no coincide exactamente con el archivo del servidor, el boton queda sin icono, sin error.
+
+## Pantallas de metacaracter: igualar y copiar pantallas (agregado 2026-12-03)
+- **Copiar logica no copia pantalla:** comparar la geometria de la ventana (`GMSOMB`, `BOX`, filas de `INPUT`) de origen y destino antes de copiar rutinas de pantalla; los `PRINT @(col,fila)` copiados caen fuera de la caja si la ventana es otra (ejemplo: cuadro en la fila 10 contra la 12). Al igualar la ventana mover TODAS las entradas que usan la fila vieja (seis lineas de edicion), no solo las nuevas.
+- **Igualar un bloque:** comparar con `diff` el bloque completo (mismo rango) y no solo la linea que se cambia; debe quedar identico byte a byte. Traer tambien los rotulos fijos que el original dibuja entre cajas: las rutinas de emision escriben sobre esas filas y sin ellos el texto sale suelto. Si las rutinas ya son identicas, la diferencia esta en lo que dibuja el contenedor: buscar quien escribe en cada fila.
+- **Datos que se pisan:** buscar todos los `PRINT @(col,fila)` que apuntan a la misma posicion (una caja fija pisaba el nombre de la bodega). Mostrar la clave en la cabecera implica mover tambien el campo de entrada que dibuja los guiones bajos ahi. Metodo: tabla de diferencias (titulo, cada fila, quien pinta cada posicion) y un solo script con comprobaciones.
+- **Cursor del `INPUT`:** al copiar una linea compararla con el original; un cursor en `@(21,19)` donde el original tenia `@(21,9)` quedo desalineado al subir el texto. No asumir que la version actual es correcta (git show del commit base).
+- **Ancho de mensajes:** un `PRINT` que termina en la columna 80 hace saltar el ultimo caracter al inicio de la linea (rotulo 14 + texto 56 + aviso 10 = 80). Calcular rotulo + texto + aviso y dejar al menos unas 6 columnas libres; el maximo de los mensajes fijos medido fue 77. El borde util en la 79 se asumio por el sintoma: *(sin verificar en pantalla)*.

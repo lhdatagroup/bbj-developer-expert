@@ -26,6 +26,9 @@ Caracteristicas BBj verificadas por documentacion oficial BASIS o por evidencia 
 | Emision de una guia de despacho al ERP (caso traslado, 1 linea) con valores supuestos | n/a (integracion) | probado en servidor | Emision real aceptada (2026-11-30) | Que lo acepte no prueba que los valores sean correctos; ver references/sales-integration-defontana.md |
 | Descarga en el servidor del PDF de una guia con los servicios de factura | n/a (integracion) | probado en servidor | Descarga real (2026-11-30) | La copia al PC desde el menu queda sin verificar |
 
+| `new java.util.ArrayList()` con nombre completo, sin `use`, en variable propia, para pasar una lista a un programa llamado | 22.14 | codigo de un programa en produccion | Llamada real de un programa que ya funciona (2026-12-03) | El ejemplo con `use` y nombre corto fallo con lista ausente; causa sin confirmar |
+| Sintaxis `(A$+FILL(6))(1,6)` dentro de `STR` o `PRINT` | 22.14 | **rechazada** (error 20) | Servidor del usuario (2026-12-02) | Usar variable intermedia |
+
 ## Politica
 - No promover una hipotesis a capacidad verificada sin fuente confiable.
 - Distinguir claramente evidencia de codigo vs documentacion oficial.
