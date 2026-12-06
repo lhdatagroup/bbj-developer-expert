@@ -33,6 +33,7 @@ Registrar solo convenciones confirmadas por el usuario o con evidencia suficient
 | Citar el nombre completo del programa, con o sin extension: `ACT150` y `ACT150.bbj` son programas distintos | confirmada | Regla del usuario (2026-11-28) | Conversacion |
 | Commits sin linea Co-Authored-By de Claude; en el repo Node compartido, mensaje en una linea con emoji, sin dos puntos, parentesis ni asteriscos | confirmada | Regla del usuario (2026-11) | Conversacion |
 | Nunca abrir ni tocar el `.env` de un proyecto Node | confirmada | Regla del usuario (2026-11) | Conversacion |
+| Pantallas para usuarios mayores: maximo 3 botones grandes con icono, marcar con un clic, letra grande y detalle en tooltip HTML (ver references/ui-patterns.md) | confirmada | Decision del usuario en AUTCARGA (2026-12-05) | Conversacion |
 
 ## Convenciones pendientes de confirmar
 | Tema | Hipotesis | Que falta confirmar |

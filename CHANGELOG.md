@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.5.1] - 2026-12-05
+### Changed
+- Integra la nota de aprendizaje de AUTCARGA (probada en BBj 22.14): marcar con un clic (`ON_GRID_MOUSE_UP` + `getRow`), clic en el encabezado con `getColumnHeader`, tooltip HTML por celda, pantalla simple para usuarios mayores, regeneradores con la misma clave que los programas en linea, comparacion de claves de distinto largo y verificar la version probada.
+- Se corrige la regla "la grilla no tiene evento de clic en el encabezado": los eventos de la grilla no disparan ahi, pero el objeto encabezado si.
+
 ## [0.5.0] - 2026-12-05
 ### Changed
 - `references/coding-conventions.md`: convenciones de estilo con evidencia de 45 programas (forma de lineas, `FI`, nombres de controles y canales, comentarios, logs, rutina de error 11000, idiomas frecuentes). Se documenta lo que hace el `SETOPTS` de arranque: sin error 43 por desborde de mascara numerica, bloqueo consultivo y variables sin asignar sin error.

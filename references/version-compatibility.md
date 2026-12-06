@@ -28,3 +28,6 @@ Matriz de compatibilidad observada y verificada. Entorno de los clientes: **BBj 
 | Prefijo `!!` para cargar programas desde un JAR | 25.00 | **no** | doc CALL/USE | doc |
 | `setCallback(evento, objetoJava, metodo)` con cualquier objeto Java | 25.03 | **no** (solo etiqueta o CustomObject) | doc BBjControl::setCallback | doc |
 | `setAllColumnsUserSortable(1)` en grilla | - | si | servidor del usuario | probado en servidor |
+| `Grid!.setToolTipText(fila,col,texto)` (tooltip por celda, acepta HTML) | 9.00 | si | doc BBjGrid + AUTCARGA | probado en servidor |
+| `getColumnHeader()` + `ON_GRID_MOUSE_UP` en el encabezado | - | si | AUTCARGA | probado en servidor |
+| `ON_GRID_MOUSE_UP` en filas con `getRow()` | - | si | AUTCARGA | probado en servidor |

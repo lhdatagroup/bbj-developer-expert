@@ -143,7 +143,9 @@ Cada una se comprobo con el programa corriendo en el servidor del usuario. Las m
 | Mascaras | Usar una mascara de `STR(x:M$)` sin haberla definido da **ERROR=43 (Mask is empty)**. Definirla al iniciar. | CON214 0009 |
 | Listas Java | `new java.util.ArrayList()`; `get()`, `add()`, `size()`. | CON214 6014 |
 | Grilla ordenable | `Grid!.setAllColumnsUserSortable(1,ERR=*NEXT)` activa el orden por clic en el encabezado. Apagarlo con `(0)` **no deshace** un orden ya aplicado. *(la firma no esta documentada; se probo en produccion)* | CON214 0020, 6037 |
-| Eventos de grilla | `BBjGrid` **no tiene evento de clic en el encabezado**. `ON_GRID_MOUSE_DOWN` solo dispara en filas. | Log de produccion + documentacion BASIS |
+| Eventos de grilla | Los eventos de la grilla (`ON_GRID_MOUSE_DOWN`, `ON_GRID_MOUSE_UP`) disparan solo en filas. **El clic en el encabezado se atrapa en el objeto encabezado**: `Header!=Grid!.getColumnHeader()` y `Header!.setCallback(Header!.ON_GRID_MOUSE_UP,"RUTINA")`; `getColumn()` del evento da la columna (requiere `COLUMNHEAD` con id en el `.arc`). | Log de produccion CON214; AUTCARGA 0028, 19195 (2026-12-05) |
+| Clic en fila | `Grid!.setCallback(Grid!.ON_GRID_MOUSE_UP,"CLIC_FILA")` y `FILA=BBjAPI().getLastEvent().getRow()`. Validar `FILA<0 OR FILA>=N` (clic fuera de los datos). | AUTCARGA 0027, 2005-2050 |
+| Tooltip por celda | `Grid!.setToolTipText(fila,col,texto)` (doc: BBj 9.00+). El texto **acepta HTML** aunque la doc no lo diga: `"<html><font size='5'><b>Dato:</b> ...<br>...</font></html>"` (comillas simples dentro del string). No hay metodo para fuente, color o demora del tooltip. | AUTCARGA 1090, 1185 |
 
 ## Cuando se ordena una grilla
 Al ordenar por columna, la **posicion de la fila deja de coincidir** con la del arreglo en memoria. No usar `getRow()` como indice: buscar el registro por una clave (por ejemplo RUT + tipo + numero) leida de la propia fila.

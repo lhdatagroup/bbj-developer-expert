@@ -15,6 +15,7 @@ Cuando existe una **copia de trabajo** (en git) y una **copia en uso** (servidor
 - Editar solo la copia de trabajo.
 - Leer la copia en uso solo para comparar.
 - Para decir que esta "al dia", comparar **byte a byte** (`cmp`) y no por fecha: la hora de modificacion puede confundir.
+- **Antes de diagnosticar un resultado de prueba, confirmar que el ambiente de prueba tiene la version nueva** de cada archivo modificado (tamano o lineas clave). Caso real: un resultado de 47 en vez de 27 se debio a que seguia la version antigua de PRO430, no a un error de logica.
 - Si la copia en uso tiene una version **mas nueva** de un archivo (por ejemplo de otro frente de trabajo), no sobrescribirla: revisar la diferencia antes de cualquier commit.
 
 ## Commits
