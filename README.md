@@ -91,7 +91,7 @@ El detalle completo esta en [`SKILL.md`](SKILL.md).
 <details>
 <summary><b>References</b></summary>
 
-- **Lenguaje y estructura:** `bbj-language.md`, `program-structure.md`, `coding-conventions.md`, `version-compatibility.md`, `error-handling.md`.
+- **Lenguaje y estructura:** `bbj-language.md`, `bbj-error-codes.md`, `bbj-official-docs.md`, `program-structure.md`, `coding-conventions.md`, `version-compatibility.md`, `error-handling.md`.
 - **Datos y archivos:** `bbj-database.md`, `file-io-patterns.md`, `business-logic-patterns.md`.
 - **Interfaz y rutinas:** `ui-patterns.md`, `reusable-routines.md`, `metacaracter-to-graphic-simple.md`.
 - **Integracion con ERP externo:** `sales-integration-defontana.md`, `purchases-integration-defontana.md`.

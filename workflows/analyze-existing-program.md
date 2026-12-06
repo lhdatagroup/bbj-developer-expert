@@ -4,11 +4,12 @@
 Analizar programas BBj/.arc disponibles para entender comportamiento actual y dependencias.
 
 ## Pasos
+0. Clasificar el programa (grafico, metacaracter, publico, servicio) y compararlo con su esqueleto en [estructura de programas](../references/program-structure.md); anotar lo que se aparte.
 1. Identificar archivo principal y puntos de entrada/salida.
 2. Mapear flujo general y rutinas clave.
 3. Registrar llamadas a otros programas y recursos externos.
 4. Identificar operaciones de lectura/escritura, SQL y validaciones.
-5. Detectar manejo de errores y controles de concurrencia.
+5. Detectar manejo de errores y controles de concurrencia: si `SETERR` esta activo o comentado, y que `SETOPTS` ejecuta al arrancar (ver [convenciones, seccion 5](../references/coding-conventions.md)).
 6. Marcar huecos por falta de archivos o contexto.
 
 ## Analisis obligatorio para campos con ayuda (maestros)

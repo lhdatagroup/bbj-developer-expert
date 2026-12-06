@@ -1,5 +1,22 @@
 # Changelog
 
+## [0.5.0] - 2026-12-05
+### Changed
+- `references/coding-conventions.md`: convenciones de estilo con evidencia de 45 programas (forma de lineas, `FI`, nombres de controles y canales, comentarios, logs, rutina de error 11000, idiomas frecuentes). Se documenta lo que hace el `SETOPTS` de arranque: sin error 43 por desborde de mascara numerica, bloqueo consultivo y variables sin asignar sin error.
+- `references/program-structure.md`: cuatro tipos de programa (grafico, metacaracter, publico, servicio) con su esqueleto y registro de programas de referencia.
+- `workflows/analyze-existing-program.md`: clasificar el programa contra su esqueleto y revisar `SETERR`/`SETOPTS`.
+- `references/bbj-language.md`, `bbj-error-codes.md`, `unresolved-questions.md`: efecto del `SETOPTS` de los programas del usuario en los errores 43 y 63.
+
+## [0.4.0] - 2026-12-05
+### Added
+- `references/bbj-error-codes.md`: codigos de error oficiales con causas y los vistos en produccion.
+- `references/bbj-official-docs.md`: patrones de URL comprobados de la documentacion BASIS (verbos, funciones, variantes BBj, errores, mnemonicos) y cuando consultarla.
+### Changed
+- `references/bbj-language.md`: semantica oficial del lenguaje (IF/FI, pila FOR/GOSUB/WHILE y EXITTO, SWITCH con caida, callbacks como GOSUB implicito, CALL/ENTER por referencia y por valor, orden de captura de errores y SETERR que vuelve a 0, E/S keyed, mascaras y error 43, CVS/POS/FILL, plantillas, fechas, Java y sufijo `@`, STBL/TCB/SETOPTS, MSGBOX). Se conservan las reglas probadas en produccion.
+- `references/version-compatibility.md`: matriz de version minima contra BBj 22.14.
+- `references/error-handling.md`, `bbj-pitfalls.md`, `unresolved-questions.md`, `knowledge/verified-capabilities.md`: puntos "por verificar" resueltos o contrastados con la documentacion; contradiccion abierta sobre variables sin asignar (error 11 contra 0/error 63).
+- `SKILL.md`, `README.md`: enlaces y regla de consultar la pagina oficial antes de proponer sintaxis no vista.
+
 ## [0.3.3] - 2026-11-26
 ### Changed
 - Segunda conversion (MAE340) probada en el servidor: patrones de mantenedor sin periodo, alta por codigo inexistente y Excel nuevo pasan a verificados.

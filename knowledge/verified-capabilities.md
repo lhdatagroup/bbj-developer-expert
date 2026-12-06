@@ -29,6 +29,14 @@ Caracteristicas BBj verificadas por documentacion oficial BASIS o por evidencia 
 | `new java.util.ArrayList()` con nombre completo, sin `use`, en variable propia, para pasar una lista a un programa llamado | 22.14 | codigo de un programa en produccion | Llamada real de un programa que ya funciona (2026-12-03) | El ejemplo con `use` y nombre corto fallo con lista ausente; causa sin confirmar |
 | Sintaxis `(A$+FILL(6))(1,6)` dentro de `STR` o `PRINT` | 22.14 | **rechazada** (error 20) | Servidor del usuario (2026-12-02) | Usar variable intermedia |
 
+| `IF c THEN a FI; b` cierra el IF en la misma linea (`b` corre siempre) | todas | documentacion oficial | IF Verb | No visto en programas del usuario: usar solo si el programa ya usa `FI` |
+| `EXITTO` saca una entrada de la pila FOR/GOSUB/WHILE | todas | documentacion oficial | EXITTO Verb | Explica `EXITTO PRINCIPAL` en callbacks (GOSUB implicito) |
+| `SETERR` vuelve a 0 tras el primer salto | todas | documentacion oficial | Error Trapping Rules | Un segundo error no lo atrapa si no se reejecuta `SETERR` |
+| `WRITE` sobre clave existente sobrescribe; con `DOM=` salta | todas | documentacion oficial | WRITE Verb | Usar `DOM=` para altas que no deben pisar |
+| `FIND` con clave inexistente no mueve el puntero; `READ` lo deja en la siguiente | todas | documentacion oficial | FIND / READ Verb | |
+| `ERRMES(-1)` devuelve el ultimo mensaje de error | BBj | documentacion oficial | ERRMES - BBj | Incluye el texto de excepciones Java |
+| Sufijo `@` en clase Java = objeto en el PC del cliente | 8.00+ | documentacion oficial + probado | DECLARE Verb, MAE330 | `java.awt.Desktop@` abre archivos en el PC del usuario |
+
 ## Politica
 - No promover una hipotesis a capacidad verificada sin fuente confiable.
 - Distinguir claramente evidencia de codigo vs documentacion oficial.

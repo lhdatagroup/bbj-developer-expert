@@ -15,7 +15,7 @@ Prioridad tecnica:
 1. Logica y convenciones del programa objetivo.
 2. Patrones verificados en referencias del usuario.
 3. Compatibilidad con version BBj del entorno.
-4. Documentacion oficial BASIS BBj.
+4. Documentacion oficial BASIS BBj ([como encontrar la pagina exacta](./references/bbj-official-docs.md)).
 5. Buenas practicas generales compatibles con lo anterior.
 
 ## Cuando usar
@@ -47,6 +47,8 @@ Flujo:
 - No ejecutar `git commit` ni `git push` sin autorizacion explicita; un commit para programas y otro para documentacion.
 - Editar solo la copia de trabajo; la copia en uso se lee y compara, nunca se edita.
 - Marcar "sin verificar" toda sintaxis BBj que no se haya visto funcionando en el entorno del usuario.
+- Antes de proponer un verbo, funcion, opcion, metodo o evento que no aparece en los programas del usuario ni en [lenguaje BBj](./references/bbj-language.md), abrir su pagina oficial (patrones en [documentacion oficial](./references/bbj-official-docs.md)), citar la URL y comprobar la version minima contra BBj 22.14 en [compatibilidad por version](./references/version-compatibility.md).
+- Ante un `ERROR=N`, revisar [codigos de error](./references/bbj-error-codes.md) y el orden de captura (`END=`/`DOM=`/`ERR=`/`SETERR`) antes de diagnosticar.
 - Responder siempre en espanol.
 - Citar siempre por numero interno de linea (por ejemplo `PRO240 3640`) y, en el resumen final, declarar "correlacion de numeracion verificada" cuando se haya usado `tools/check_bbj_numbering.py`.
 - No alterar formatos, precision, fechas o redondeos sin validar impacto.
@@ -87,7 +89,9 @@ Seguir [convertir de metacaracter a grafico](./workflows/convert-metacaracter-to
 - Historial de cambios de conocimiento: [bitacora](./knowledge/knowledge-change-log.md)
 
 ## Referencias tecnicas
-- [Lenguaje BBj](./references/bbj-language.md)
+- [Lenguaje BBj](./references/bbj-language.md): semantica oficial (IF/FI, pila de bucles y GOSUB, SWITCH, CALL/ENTER, captura de errores, E/S keyed, mascaras, Java y `@`) mas reglas probadas
+- [Codigos de error](./references/bbj-error-codes.md)
+- [Documentacion oficial: patrones de URL](./references/bbj-official-docs.md)
 - [BBj Database](./references/bbj-database.md)
 - [Estructura de programas](./references/program-structure.md)
 - [Convenciones de codigo](./references/coding-conventions.md)
