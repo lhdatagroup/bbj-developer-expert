@@ -91,7 +91,7 @@ Seguir [convertir de metacaracter a grafico](./workflows/convert-metacaracter-to
 ## Referencias tecnicas
 - [Lenguaje BBj](./references/bbj-language.md): semantica oficial (IF/FI, pila de bucles y GOSUB, SWITCH, CALL/ENTER, captura de errores, E/S keyed, mascaras, Java y `@`) mas reglas probadas
 - [Codigos de error](./references/bbj-error-codes.md)
-- [Documentacion oficial: patrones de URL](./references/bbj-official-docs.md)
+- [Documentacion oficial: herramienta, Notes for Agents y patrones de URL](./references/bbj-official-docs.md)
 - [BBj Database](./references/bbj-database.md)
 - [Estructura de programas](./references/program-structure.md)
 - [Convenciones de codigo](./references/coding-conventions.md)
@@ -108,6 +108,7 @@ Seguir [convertir de metacaracter a grafico](./workflows/convert-metacaracter-to
 - [Integracion de compras con un ERP externo](./references/purchases-integration-defontana.md)
 
 ## Herramientas
+- `tools/bbj_doc.py buscar <texto>` / `tools/bbj_doc.py pagina <ruta>`: busca en el indice de la documentacion oficial BASIS y muestra una pagina como texto. Usarla antes de proponer algo que no esta en los programas del usuario ni en las referencias.
 - `tools/check_bbj_numbering.py <archivo.bbj>`: verifica numeracion ascendente, ASCII y destinos de salto. Usarla despues de cada edicion.
 - [Verificar numeracion y mantener copias](./workflows/verify-numbering-and-copies.md)
 - `tools/learning_hook.py`: hook `Stop` que dispara la captura de aprendizaje sin intervencion del usuario.

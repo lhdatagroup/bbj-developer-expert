@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.6.0] - 2026-12-06
+### Added
+- `tools/bbj_doc.py`: busca en el indice de la documentacion oficial BASIS (lee los archivos de datos del WebHelp) y baja una pagina como texto con su URL.
+- Conocimiento de la documentacion oficial completa (WebHelp), incluida la seccion "Notes for Agents" de BASIS:
+  - `references/bbj-language.md`: IF sin `ELSE IF` y comentarios fuera de `THEN`/`ELSE`; `SWITCH` con strings desde BBj 17; etiquetas `ERR=*NEXT`/`*PROCEED`/`*SAME`/`*RETURN`/`*ENDIF`; `ERR=` en funciones anidadas; `TCB(19)`; puntero, `KEY()`, `REMOVE`, `WRITE RECORD`, `EXTRACT` y `LOCK`; subcadenas y bytes vs caracteres (UTF-8); nueva seccion 8b de precision y redondeo; clases BBj sin `USE` y `DECLARE`; un estilo de eventos por programa; `&&` en textos; `MSGBOX` completo; grilla modelo/vista, estilos y casillas; seccion 13 (verificacion de `INPUT`, `ON GOTO`, estructura de sentencias, `CALL` con objetos, programas fijados en memoria) y 14 (`bbjcpl`).
+  - `references/bbj-pitfalls.md`: trampas que avisa la documentacion oficial.
+### Changed
+- `references/bbj-official-docs.md`: como leer el indice, tabla de Notes for Agents y nuevos patrones de URL.
+- `references/version-compatibility.md`, `bbj-error-codes.md`, `unresolved-questions.md`: versiones minimas, errores 80-253 y preguntas abiertas nuevas.
+- Se corrige: `setAllColumnsUserSortable` si esta documentado (BBj 6.00); `SWITCH` ya no se limita a enteros desde BBj 17.
+
 ## [0.5.1] - 2026-12-05
 ### Changed
 - Integra la nota de aprendizaje de AUTCARGA (probada en BBj 22.14): marcar con un clic (`ON_GRID_MOUSE_UP` + `getRow`), clic en el encabezado con `getColumnHeader`, tooltip HTML por celda, pantalla simple para usuarios mayores, regeneradores con la misma clave que los programas en linea, comparacion de claves de distinto largo y verificar la version probada.

@@ -114,3 +114,16 @@ Origen: revisión de `integracion.bbj`, `DAIRE_ERP.bbj`, `DAIRE_ERP_LOGIN.bbj` y
 - **Comparar strings de distinto largo nunca calza:** ACT110 19900 (RESTAUNI) compara 43 caracteres contra una clave de orden de 34; nunca coincide y la rutina nunca resta. Al revisar una comparacion de claves, contar el largo de ambos lados. *(analisis de codigo, sin prueba aislada)*
 - **Insertar una linea con un script puede dejarla fuera de orden:** un script inserto un `REM` en la posicion de la linea siguiente y quedo `1087` despues de `1088`; `tools/check_bbj_numbering.py` lo detecto. Correr siempre el verificador despues de editar con scripts.
 
+## Trampas que avisa la documentacion oficial (agregado 2026-12-06)
+Fuente: documentacion BASIS, en especial las "Notes for Agents" (ver [documentacion oficial](./bbj-official-docs.md)). Todo *(sin verificar en servidor)* salvo que se diga otra cosa.
+- **Programa nuevo que "no cambia":** si BBjServices fija ("pin") los programas cargados, un `CALL` sigue usando la version en memoria aunque se haya copiado la nueva al servidor. Antes de concluir que un cambio no funciona, preguntar si el pin esta activo (Enterprise Manager, Environment, "Unpin All Programs").
+- **Tildes y Ñ en campos de largo fijo:** `LEN()`, subcadenas y `FILL` cuentan **bytes**. Con UTF-8 una `Ñ` mide 2 bytes: un nombre de 30 caracteres puede no caber en `C(30)`, una clave se corre y un corte `A$(1,30)` puede partir un caracter. Revisar `INFO(1,2)` (juego de caracteres del servidor) cuando aparezcan textos cortados o claves que no calzan con acentos.
+- **`GOTO` para salir de un `FOR`/`WHILE`/`GOSUB`** deja una entrada en la pila: un `NEXT`, `WEND` o `RETURN` posterior encuentra la entrada equivocada (error 27 o 28). Salir con `BREAK`, `EXITTO` o el verbo de cierre.
+- **Mezclar estilos de eventos** (`PROCESS_EVENTS` y `READ RECORD` sobre SYSGUI) hace que callbacks "no se disparen". Al llamar desde un programa grafico a otro de estilo distinto se vacian las colas de eventos.
+- **`INPUT X$:("A"=100,"B"=200)` sin `LEN=`** rechaza (error 48) todo lo que no sea exactamente `A` o `B`, y distingue mayusculas. Posible explicacion de la "lista de salto por valor" que no funciono en ACT150/ACT155 (hipotesis, ver [preguntas pendientes](./unresolved-questions.md)).
+- **`ERR=*NEXT` salta el resto de la linea**, no solo la sentencia: en `READ (1,KEY=K$,ERR=*NEXT); X=1` el `X=1` no corre si hay error. Para seguir en la misma linea existe `ERR=*PROCEED`.
+- **`MSGBOX(...)` sola en una linea no compila**: es funcion, va `X=MSGBOX(...)`.
+- **`&` en el texto de un boton o etiqueta** se convierte en tecla rapida y desaparece: escribir `&&` para mostrarlo.
+- **`SWITCH` sin `BREAK`** sigue ejecutando los `CASE` siguientes; y un `BREAK` dentro de un `SWITCH` que esta en un bucle **no** sale del bucle.
+- **Comentario en la linea `THEN`/`ELSE` de un IF de varias lineas** rompe el bloque (no compila, o `THEN REM` lo convierte en IF de una linea). Comentario en su propia linea.
+- **Ordenar una grilla cambia la fila que ve el usuario pero no la del programa**: los metodos de la grilla usan coordenadas de modelo; convertir con `getRowModelIndexFromViewIndex` o buscar por clave.
