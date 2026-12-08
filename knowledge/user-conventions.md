@@ -34,6 +34,7 @@ Registrar solo convenciones confirmadas por el usuario o con evidencia suficient
 | Commits sin linea Co-Authored-By de Claude; en el repo Node compartido, mensaje en una linea con emoji, sin dos puntos, parentesis ni asteriscos | confirmada | Regla del usuario (2026-11) | Conversacion |
 | Nunca abrir ni tocar el `.env` de un proyecto Node | confirmada | Regla del usuario (2026-11) | Conversacion |
 | Pantallas para usuarios mayores: maximo 3 botones grandes con icono, marcar con un clic, letra grande y detalle en tooltip HTML (ver references/ui-patterns.md) | confirmada | Decision del usuario en AUTCARGA (2026-12-05) | Conversacion |
+| Siempre proponer y esperar el "si" antes de editar, aunque el pedido sea directo ("corrige X"); aplica tambien a la propia skill | confirmada | Decision del usuario (2026-12-08, auditoria A3) | Conversacion |
 
 ## Convenciones pendientes de confirmar
 | Tema | Hipotesis | Que falta confirmar |

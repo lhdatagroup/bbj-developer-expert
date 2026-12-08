@@ -26,7 +26,14 @@ Usar esta skill cuando se necesite:
 - **Convertir un programa de metacaracteres a grafico** (ventanas, botones, `.arc`) conservando la logica de negocio: ver [convertir de metacaracter a grafico](./workflows/convert-metacaracter-to-graphic.md).
 
 ## Modo obligatorio: REVIEW FIRST
-No modificar archivos automaticamente.
+No modificar archivos sin aprobacion explicita. Que cuenta como aprobacion:
+- Solo un "si" (o equivalente claro) del usuario DESPUES de ver la propuesta concreta.
+- Un pedido directo ("corrige la linea 3640", "agrega el campo X", "sigue con M3") NO autoriza
+  a editar: primero se entrega la propuesta (que se cambia, donde, riesgos) y se espera el "si".
+- Una pregunta del usuario tampoco es una orden de editar: se explica y se espera.
+- Aplica tambien a los archivos de esta skill (SKILL.md, references/, knowledge/, workflows/,
+  tools/). Unica excepcion: la nota de tools/save_learning.py, que va a una rama de revision
+  y no toca master.
 
 Flujo:
 1. Entender: resumir requerimiento y criterios funcionales.

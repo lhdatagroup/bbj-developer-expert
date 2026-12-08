@@ -2,6 +2,11 @@
 
 Que cambio en la skill, por version (archivos, estructura, herramientas). El conocimiento BBj que cambia y su evidencia se registra ademas en `knowledge/knowledge-change-log.md`.
 
+## [0.7.1] - 2026-12-08
+### Changed
+- `SKILL.md`, REVIEW FIRST: define que cuenta como aprobacion (solo un "si" despues de ver la propuesta; un pedido directo o una pregunta no autorizan a editar) y que la regla aplica tambien a los archivos de la skill, salvo la nota de `tools/save_learning.py`.
+- `knowledge/user-conventions.md`: convencion confirmada correspondiente.
+
 ## [0.7.0] - 2026-12-07
 ### Changed
 - Un solo registro de lo probado en el servidor: la tabla "Reglas verificadas en produccion" pasa de `references/bbj-language.md` a `knowledge/verified-capabilities.md`; las filas que ya existian ahi reciben los detalles que les faltaban (evidencia, `ERR=*NEXT`, `'LISTADD'`/`'LISTSEL'`, validar la fila del clic, limites del tooltip).
