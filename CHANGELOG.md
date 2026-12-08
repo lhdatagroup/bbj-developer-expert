@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.6.1] - 2026-12-07
+### Changed
+- `SKILL.md`: descripcion nueva que nombra los casos reales (Business BASIC, `.arc`, `ERROR=N`, numeracion, MKEYED, GZOOM, metacaracter a grafico, integracion ERP); se quitan `user-invocable` y `disable-model-invocation` (eran los valores por defecto); nueva seccion "Sincronizar la skill al iniciar" que aclara que se sincroniza el repositorio de la skill y no el del proyecto; tabla "Que abrir segun la situacion".
+- Contenido en ASCII: se quitan tildes de `bbj-pitfalls.md`, `sales-integration-defontana.md`, `purchases-integration-defontana.md`, `bbj-language.md` y `unresolved-questions.md`.
+- Coherencia: `verified-capabilities.md` ya no dice que `setAllColumnsUserSortable` no tiene firma documentada; README agrega `tools/bbj_doc.py`, la ubicacion real de la skill y la regla de sincronizacion; `SKILL.md` nombra `BBTranslator` igual que el README.
+- `workflows/implement-approved-change.md`: la prohibicion de "servidores externos" se refiere a servidores del cliente; la documentacion publica de BASIS se puede consultar.
+- Se quita el remoto `old-origin` del repositorio local.
+
 ## [0.6.0] - 2026-12-06
 ### Added
 - `tools/bbj_doc.py`: busca en el indice de la documentacion oficial BASIS (lee los archivos de datos del WebHelp) y baja una pagina como texto con su URL.

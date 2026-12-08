@@ -16,7 +16,7 @@ con un flujo estricto **REVIEW FIRST**: primero se entiende y se propone, y solo
 
 ---
 
-Funciona como skill de Claude Code (`~/.claude/skills/bbj-developer-expert`) y tambien se puede usar desde otros asistentes que lean `SKILL.md`. Todo el contenido esta en espanol y en ASCII.
+Funciona como skill de Claude Code. La carpeta real es `.bob/skills/bbj-developer-expert` dentro del espacio de trabajo y `~/.claude/skills/bbj-developer-expert` es un enlace a ella; tambien se puede usar desde otros asistentes que lean `SKILL.md`. Todo el contenido esta en espanol y en ASCII.
 
 ## Que hace
 
@@ -117,6 +117,7 @@ El detalle completo esta en [`SKILL.md`](SKILL.md).
 |---|---|
 | `tools/check_bbj_numbering.py <archivo.bbj> [...]` | Verifica numeracion ascendente, ASCII y destinos de salto. |
 | `tools/save_learning.py --title T --body-file F` | Crea la rama `aprendizaje/AAAA-MM-DD-slug` desde `origin/master`, hace commit solo de `knowledge/inbox/...md` y la sube. Rechaza patrones comunes de credenciales. `--no-push` deja solo el commit local. |
+| `tools/bbj_doc.py buscar <texto>` / `tools/bbj_doc.py pagina <ruta>` | Busca en el indice de la documentacion oficial BASIS y muestra una pagina como texto, con su URL. |
 | `tools/learning_hook.py` | Hook `Stop` de Claude Code. Si la sesion uso la skill y hubo varias llamadas a herramientas, pide cerrar con la captura de aprendizaje. |
 
 ## Ciclo de aprendizaje
@@ -133,7 +134,7 @@ El detalle completo esta en [`SKILL.md`](SKILL.md).
 
 - **Claude Code:** `/bbj-developer-expert` seguido del requerimiento. Indicar los archivos disponibles y si se autoriza solo analisis o tambien implementacion.
 - **Captura automatica:** registrar `tools/learning_hook.py` como hook `Stop` en `~/.claude/settings.json`.
-- **Sesion nueva:** la skill verifica una sola vez la sincronizacion del repo (`git fetch origin` y `git pull --ff-only origin master`, sin tocar un repo con cambios sin confirmar).
+- **Sesion nueva:** la skill sincroniza una sola vez **su propio repositorio** (`git fetch origin` y `git pull --ff-only origin master`, sin tocar un repo con cambios sin confirmar). El repositorio del proyecto BBj no se sincroniza solo. Detalle en `SKILL.md`, seccion "Sincronizar la skill al iniciar".
 
 ## Mantenimiento
 

@@ -1,9 +1,7 @@
 ---
 name: bbj-developer-expert
-description: 'Asistente experto para analizar, mantener y desarrollar programas BASIS BBj con modo REVIEW FIRST. Usar para requerimientos, correcciones, mejoras, explicaciones y code review de archivos .bbj y .arc, extrayendo patrones de programas de referencia del usuario sin inventar arquitectura ni APIs.'
+description: 'Analiza, corrige y modifica programas BASIS BBj / Business BASIC (.bbj, .arc, BBx, PRO/5) en modo REVIEW FIRST: propone antes de editar. Usar siempre que el usuario mencione un programa BBj, una pantalla .arc, un ERROR=N de BBj, numeracion de lineas, GOTO/GOSUB, archivos MKEYED/keyed, ayudas GZOOM, conversion de metacaracter a grafico o la integracion de ventas o compras con el ERP externo, aunque no diga "BBj".'
 argument-hint: 'Describe requerimiento BBj, archivos disponibles y si autorizas solo analisis o implementacion'
-user-invocable: true
-disable-model-invocation: false
 ---
 
 # BBj Developer Expert
@@ -56,11 +54,15 @@ Flujo:
 - Mantener orden y correlacion de numeros de linea escritos (secuencia y consistencia de saltos) al proponer o implementar cambios.
 - No usar como unica referencia las lineas del IDE cuando exista numeracion interna BBj en el archivo.
 - En cambios de campos con ayuda (GZOOM/GZOOMWD/GZOOMLH o similares), tratar el cambio como dependiente de maestros y de formato/estructura de archivo.
-- En la primera invocacion de la skill en una nueva sesion, verificar una sola vez la sincronizacion del repositorio antes de analizar o editar.
-- Si el repositorio es Git y el remoto tiene cambios, ejecutar solo: git fetch origin y luego git pull --ff-only origin master.
-- No ejecutar git push, git merge, git commit, git rebase ni cambiar ramas protegidas sin autorizacion explicita del usuario. **Unica excepcion**: `tools/save_learning.py` (ver [capturar aprendizaje](./workflows/capture-learning.md)), que solo crea una rama `aprendizaje/*` desde `origin/master` con una nota en `knowledge/inbox/`, nunca toca `master` ni la rama actual.
-- Si hay cambios locales sin confirmar, no hacer pull automatico; informar que el repo esta sucio y esperar instruccion.
+- No ejecutar git push, git merge, git commit, git rebase ni cambiar ramas protegidas sin autorizacion explicita del usuario. Dos excepciones, ambas descritas abajo: la sincronizacion de la skill al iniciar y `tools/save_learning.py` (ver [capturar aprendizaje](./workflows/capture-learning.md)), que solo crea una rama `aprendizaje/*` desde `origin/master` con una nota en `knowledge/inbox/`, nunca toca `master` ni la rama actual.
 - Si falta informacion critica, declarar incertidumbre y preguntar.
+
+## Sincronizar la skill al iniciar
+Se refiere al **repositorio de esta skill** (la carpeta de este `SKILL.md`, remoto `origin`), no al repositorio del proyecto BBj del usuario. Sirve para traer los aprendizajes ya revisados y unidos a `master`.
+1. Hacerlo una sola vez por sesion, en la primera invocacion, antes de analizar o editar.
+2. Ejecutar `git fetch origin`. Si `origin/master` tiene commits nuevos y no hay cambios locales sin confirmar, ejecutar `git pull --ff-only origin master` (avance rapido: es la unica forma de merge permitida sin preguntar).
+3. Si hay cambios locales sin confirmar, o el avance rapido no es posible, no tocar nada: informar al usuario y esperar instruccion.
+4. El repositorio del proyecto BBj del usuario no se sincroniza solo: cualquier `fetch`/`pull` ahi se pide antes.
 
 ## Regla especial: campo con ayuda de maestro
 Cuando el requerimiento sea agregar/modificar un campo con boton de ayuda:
@@ -79,7 +81,7 @@ Cuando el requerimiento sea agregar/modificar un campo con boton de ayuda:
 6. Al terminar, si hubo algo nuevo que aprender, ejecutar [capturar aprendizaje](./workflows/capture-learning.md) (rama de revision automatica).
 
 ### Si el requerimiento es pasar un programa de metacaracter a grafico
-Seguir [convertir de metacaracter a grafico](./workflows/convert-metacaracter-to-graphic.md) (clasifica el tipo de pantalla y fija las reglas) y, para mantenedores simples, la receta [metacaracter a grafico: mantenedor simple](./references/metacaracter-to-graphic-simple.md). El usuario entrega el programa en `metacaracter/pgms/`; se edita solo la copia en `pgms/` y se crea el `.arc` en `brc/esp/`, tomando como patron visual el programa grafico de referencia que el usuario indique. **No usar `Translator`/`getTranslation`** (deprecado, no funciona en ningun sistema BBj de la empresa).
+Seguir [convertir de metacaracter a grafico](./workflows/convert-metacaracter-to-graphic.md) (clasifica el tipo de pantalla y fija las reglas) y, para mantenedores simples, la receta [metacaracter a grafico: mantenedor simple](./references/metacaracter-to-graphic-simple.md). El usuario entrega el programa en `metacaracter/pgms/`; se edita solo la copia en `pgms/` y se crea el `.arc` en `brc/esp/`, tomando como patron visual el programa grafico de referencia que el usuario indique. **No usar `BBTranslator`/`getTranslation`** (deprecado, no funciona en ningun sistema BBj de la empresa).
 
 ## Base de conocimiento interna
 - Inventario de fuentes: [catalogo de programas](./knowledge/source-program-catalog.md)
@@ -88,7 +90,20 @@ Seguir [convertir de metacaracter a grafico](./workflows/convert-metacaracter-to
 - Capacidades verificadas: [capacidades BBj verificadas](./knowledge/verified-capabilities.md)
 - Historial de cambios de conocimiento: [bitacora](./knowledge/knowledge-change-log.md)
 
-## Referencias tecnicas
+## Que abrir segun la situacion
+| Situacion | Abrir primero | Luego, si hace falta |
+|---|---|---|
+| Diagnosticar un `ERROR=N` | [codigos de error](./references/bbj-error-codes.md) | [lenguaje BBj](./references/bbj-language.md) seccion 6 (orden de captura) y [manejo de errores](./references/error-handling.md) |
+| Leer o explicar un programa | [estructura de programas](./references/program-structure.md) | [convenciones de codigo](./references/coding-conventions.md), [lenguaje BBj](./references/bbj-language.md) |
+| Editar lineas numeradas | [trampas frecuentes](./references/bbj-pitfalls.md) (insertar y editar, saltos) | [verificar numeracion y copias](./workflows/verify-numbering-and-copies.md) |
+| Pantalla grafica o `.arc` | [patrones de interfaz](./references/ui-patterns.md) | [estructura de programas](./references/program-structure.md) seccion 1 |
+| Metacaracter a grafico | [workflow de conversion](./workflows/convert-metacaracter-to-graphic.md) | [mantenedor simple](./references/metacaracter-to-graphic-simple.md) |
+| Archivos keyed / MKEYED | [lenguaje BBj](./references/bbj-language.md) seccion 7 | [patrones de archivos](./references/file-io-patterns.md) |
+| Integracion con el ERP externo | [ventas](./references/sales-integration-defontana.md) o [compras](./references/purchases-integration-defontana.md) | [trampas frecuentes](./references/bbj-pitfalls.md) (HTTP) |
+| Algo que no esta en los programas ni en las referencias | `tools/bbj_doc.py` y [documentacion oficial](./references/bbj-official-docs.md) | [compatibilidad por version](./references/version-compatibility.md) contra BBj 22.14 |
+| Saber si algo ya se probo en el servidor | [capacidades verificadas](./knowledge/verified-capabilities.md) | [preguntas pendientes](./references/unresolved-questions.md) |
+
+## Referencias tecnicas (lista completa)
 - [Lenguaje BBj](./references/bbj-language.md): semantica oficial (IF/FI, pila de bucles y GOSUB, SWITCH, CALL/ENTER, captura de errores, E/S keyed, mascaras, Java y `@`) mas reglas probadas
 - [Codigos de error](./references/bbj-error-codes.md)
 - [Documentacion oficial: herramienta, Notes for Agents y patrones de URL](./references/bbj-official-docs.md)

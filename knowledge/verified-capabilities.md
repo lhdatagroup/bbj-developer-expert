@@ -7,7 +7,7 @@ Caracteristicas BBj verificadas por documentacion oficial BASIS o por evidencia 
 |---|---|---|---|---|
 | Integracion con clases Java via use/declare | 20+ (pendiente confirmar detalle) | observada en codigo | Programas de referencia del usuario | Verificar documentacion oficial por version |
 
-| `setAllColumnsUserSortable(1)` en una grilla | 22.14 | probada en produccion | Servidor del usuario | La documentacion solo lo muestra en un ejemplo, sin firma. Apagar con (0) no deshace el orden aplicado |
+| `setAllColumnsUserSortable(1)` en una grilla | 22.14 | probada en produccion | Servidor del usuario + doc BBjStandardGrid | Documentado como `setAllColumnsUserSortable(boolean)` desde BBj 6.00. Apagar con (0) no deshace el orden aplicado |
 | `ON_GRID_MOUSE_DOWN` / `ON_GRID_SELECT_COLUMN` | 22.14 | probada en produccion | Logs del usuario | Registrados en la grilla disparan en filas, **no** en el encabezado (para el encabezado ver `getColumnHeader`) |
 | `Grid!.setCallback(Grid!.ON_GRID_MOUSE_UP,...)` + `getLastEvent().getRow()` para marcar con un clic | 22.14 | probada en servidor | AUTCARGA 0027, 2005-2050 | La casilla debe ser NO editable (`setCellEditable(f,0,0)`, `setGridEditable(0)`); si no, cambia dos veces |
 | `Header!=Grid!.getColumnHeader()` + `Header!.setCallback(Header!.ON_GRID_MOUSE_UP,...)` y `getColumn()` | 22.14 | probada en servidor | AUTCARGA 0028, 19195; autcarga.arc `COLUMNHEAD 34, 7004` | Clic en el encabezado; requiere id de encabezado en el `.arc`. Sin casilla de check en el encabezado: texto `"[X] Todas"` / `"[  ] Todas"` |

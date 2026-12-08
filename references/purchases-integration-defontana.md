@@ -45,7 +45,7 @@ Convenciones: `ESTADO_API=0` es exito; `MENSAJE_API$` lleva el resultado como te
 - Tipos sin equivalencia se guardan igual para mostrarlos, pero no se pueden ingresar.
 
 ## Flujo de ingreso
-1. Op 9: ¿detalle guardado? ¿proveedor existe?
+1. Op 9: detalle guardado? proveedor existe?
 2. Solo si falta alguno: consultar el detalle al ERP (con loader) y guardarlo (op 3).
 3. Si el proveedor no existe, crearlo (op 5).
 4. Abrir la pantalla de adquisiciones pasando por `CALL` la **clave + anio** (`LLAMADA$`). La pantalla precarga proveedor, tipo, numero y fechas **pasando por las mismas validaciones de siempre** (no se escribe directo en los archivos).

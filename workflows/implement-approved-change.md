@@ -23,6 +23,6 @@ Aplicar cuando el programa tenga numeros de linea escritos en el codigo.
 
 ## Restricciones
 - No operaciones destructivas.
-- No acceso a servidores externos.
+- No acceder a servidores ni bases de datos del cliente. Consultar la documentacion publica de BASIS con `tools/bbj_doc.py` si esta permitido.
 - No cambios de nombres/tablas/campos sin necesidad y aprobacion.
 - No usar lineas del IDE como unica referencia cuando exista numeracion interna BBj.
