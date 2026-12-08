@@ -93,32 +93,30 @@ Seguir [convertir de metacaracter a grafico](./workflows/convert-metacaracter-to
 ## Que abrir segun la situacion
 | Situacion | Abrir primero | Luego, si hace falta |
 |---|---|---|
-| Diagnosticar un `ERROR=N` | [codigos de error](./references/bbj-error-codes.md) | [lenguaje BBj](./references/bbj-language.md) seccion 6 (orden de captura) y [manejo de errores](./references/error-handling.md) |
+| Diagnosticar un `ERROR=N` | [codigos de error](./references/bbj-error-codes.md) | [lenguaje BBj](./references/bbj-language.md) seccion 6 (orden de captura); errores vistos en el codigo del usuario al final de [codigos de error](./references/bbj-error-codes.md) |
 | Leer o explicar un programa | [estructura de programas](./references/program-structure.md) | [convenciones de codigo](./references/coding-conventions.md), [lenguaje BBj](./references/bbj-language.md) |
-| Editar lineas numeradas | [trampas frecuentes](./references/bbj-pitfalls.md) (insertar y editar, saltos) | [verificar numeracion y copias](./workflows/verify-numbering-and-copies.md) |
+| Editar lineas numeradas, copiar o reutilizar un programa | [lecciones de mantenimiento](./references/maintenance-lessons.md) | [verificar numeracion y copias](./workflows/verify-numbering-and-copies.md) |
 | Pantalla grafica o `.arc` | [patrones de interfaz](./references/ui-patterns.md) | [estructura de programas](./references/program-structure.md) seccion 1 |
 | Metacaracter a grafico | [workflow de conversion](./workflows/convert-metacaracter-to-graphic.md) | [mantenedor simple](./references/metacaracter-to-graphic-simple.md) |
-| Archivos keyed / MKEYED | [lenguaje BBj](./references/bbj-language.md) seccion 7 | [patrones de archivos](./references/file-io-patterns.md) |
+| Archivos keyed / MKEYED | [lenguaje BBj](./references/bbj-language.md) seccion 7 | [archivos y datos](./references/file-io-patterns.md) |
 | Integracion con el ERP externo | [ventas](./references/sales-integration-defontana.md) o [compras](./references/purchases-integration-defontana.md) | [trampas frecuentes](./references/bbj-pitfalls.md) (HTTP) |
 | Algo que no esta en los programas ni en las referencias | `tools/bbj_doc.py` y [documentacion oficial](./references/bbj-official-docs.md) | [compatibilidad por version](./references/version-compatibility.md) contra BBj 22.14 |
 | Saber si algo ya se probo en el servidor | [capacidades verificadas](./knowledge/verified-capabilities.md) | [preguntas pendientes](./references/unresolved-questions.md) |
 
 ## Referencias tecnicas (lista completa)
 - [Lenguaje BBj](./references/bbj-language.md): semantica oficial (IF/FI, pila de bucles y GOSUB, SWITCH, CALL/ENTER, captura de errores, E/S keyed, mascaras, Java y `@`) mas reglas probadas
-- [Codigos de error](./references/bbj-error-codes.md)
+- [Codigos de error](./references/bbj-error-codes.md): numeros oficiales, como leer un error y errores vistos en el codigo del usuario
 - [Documentacion oficial: herramienta, Notes for Agents y patrones de URL](./references/bbj-official-docs.md)
-- [BBj Database](./references/bbj-database.md)
 - [Estructura de programas](./references/program-structure.md)
 - [Convenciones de codigo](./references/coding-conventions.md)
-- [Patrones de logica de negocio](./references/business-logic-patterns.md)
-- [Patrones de archivos I/O](./references/file-io-patterns.md)
+- [Logica de negocio y rutinas reutilizables](./references/business-logic-patterns.md)
+- [Archivos y acceso a datos](./references/file-io-patterns.md)
 - [Patrones de interfaz .arc](./references/ui-patterns.md)
 - [Metacaracter a grafico: mantenedor simple](./references/metacaracter-to-graphic-simple.md)
-- [Manejo de errores](./references/error-handling.md)
-- [Rutinas reutilizables](./references/reusable-routines.md)
 - [Compatibilidad por version](./references/version-compatibility.md)
 - [Preguntas pendientes](./references/unresolved-questions.md)
-- [Trampas frecuentes de BBj](./references/bbj-pitfalls.md)
+- [Trampas frecuentes de BBj](./references/bbj-pitfalls.md): sintaxis, tipos, E/S, HTTP
+- [Lecciones de mantenimiento](./references/maintenance-lessons.md): editar lineas numeradas, copias y variantes, pruebas, efectos contables
 - [Integracion de ventas con un ERP externo](./references/sales-integration-defontana.md)
 - [Integracion de compras con un ERP externo](./references/purchases-integration-defontana.md)
 

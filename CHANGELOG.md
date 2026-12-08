@@ -1,5 +1,18 @@
 # Changelog
 
+Que cambio en la skill, por version (archivos, estructura, herramientas). El conocimiento BBj que cambia y su evidencia se registra ademas en `knowledge/knowledge-change-log.md`.
+
+## [0.7.0] - 2026-12-07
+### Changed
+- Un solo registro de lo probado en el servidor: la tabla "Reglas verificadas en produccion" pasa de `references/bbj-language.md` a `knowledge/verified-capabilities.md`; las filas que ya existian ahi reciben los detalles que les faltaban (evidencia, `ERR=*NEXT`, `'LISTADD'`/`'LISTSEL'`, validar la fila del clic, limites del tooltip).
+- `references/bbj-pitfalls.md` queda solo con trampas del lenguaje; las lecciones de trabajo pasan a `references/maintenance-lessons.md`, agrupadas por tema (editar lineas, copias y variantes, pantallas de metacaracter, pruebas, contabilidad). Texto sin cambios.
+- README solo para personas: sin la tabla de pasos ni las reglas (fuente unica: `SKILL.md`), estructura por carpetas y regla de las dos bitacoras.
+### Removed
+- `references/error-handling.md`: unido a `references/bbj-error-codes.md` (el resumen del orden de captura ya estaba en `bbj-language.md` seccion 6).
+- `references/bbj-database.md`: unido a `references/file-io-patterns.md`.
+- `references/reusable-routines.md`: unido a `references/business-logic-patterns.md`.
+- Filas "PENDIENTE" de plantillas y la carpeta `examples/` (5 README sin ejemplos).
+
 ## [0.6.1] - 2026-12-07
 ### Changed
 - `SKILL.md`: descripcion nueva que nombra los casos reales (Business BASIC, `.arc`, `ERROR=N`, numeracion, MKEYED, GZOOM, metacaracter a grafico, integracion ERP); se quitan `user-invocable` y `disable-model-invocation` (eran los valores por defecto); nueva seccion "Sincronizar la skill al iniciar" que aclara que se sincroniza el repositorio de la skill y no el del proyecto; tabla "Que abrir segun la situacion".

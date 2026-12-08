@@ -10,7 +10,7 @@ con un flujo estricto **REVIEW FIRST**: primero se entiende y se propone, y solo
 ![Claude Code](https://img.shields.io/badge/Claude%20Code-skill-8957e5?style=for-the-badge)
 ![Idioma](https://img.shields.io/badge/idioma-espa%C3%B1ol%20(ASCII)-2da44e?style=for-the-badge)
 
-[Que hace](#que-hace) | [REVIEW FIRST](#modo-review-first) | [Reglas](#reglas-principales) | [Estructura](#estructura) | [Herramientas](#herramientas) | [Aprendizaje](#ciclo-de-aprendizaje) | [Uso](#uso)
+[Que hace](#que-hace) | [REVIEW FIRST](#modo-review-first) | [Estructura](#estructura) | [Herramientas](#herramientas) | [Aprendizaje](#ciclo-de-aprendizaje) | [Uso](#uso)
 
 </div>
 
@@ -39,77 +39,19 @@ Funciona como skill de Claude Code. La carpeta real es `.bob/skills/bbj-develope
   7 Revisar   <-  6 Implementar   <-  5 ESPERAR AUTORIZACION
 ```
 
-| Paso | Que se hace |
-|---|---|
-| 1. Entender | Resumir el requerimiento y los criterios funcionales. |
-| 2. Inspeccionar | Revisar archivos disponibles, dependencias y huecos de informacion. |
-| 3. Comparar | Mapear el comportamiento actual contra los patrones documentados. |
-| 4. Proponer | Cambios concretos, riesgos y pruebas. |
-| 5. Esperar | Sin aprobacion explicita no se edita nada. |
-| 6. Implementar | Cambios minimos y localizados. |
-| 7. Revisar | Impacto y pruebas hechas o no hechas. |
-
-## Reglas principales
-
-> **No modificar archivos sin aprobacion.** Editar solo la copia de trabajo; la copia en uso se lee y compara.
-
-- **Sin verificar:** toda sintaxis BBj que no se haya visto funcionar en el entorno del usuario se marca asi.
-- **Numeracion:** citar por numero interno de linea y verificar con `tools/check_bbj_numbering.py` despues de cada edicion.
-- **Git:** no ejecutar `git commit` ni `git push` sin autorizacion (un commit para programas y otro para documentacion). Unica excepcion: `tools/save_learning.py`, que solo crea una rama `aprendizaje/*`.
-- **Traducciones:** no usar `BBTranslator`/`getTranslation` (deprecado; mensajes con texto directo).
-- **Idioma:** responder siempre en espanol.
-
-El detalle completo esta en [`SKILL.md`](SKILL.md).
+Primero se entiende y se propone; sin aprobacion explicita no se edita nada. Los pasos, las reglas duras (git, copias, numeracion, "sin verificar") y el formato de salida estan en [`SKILL.md`](SKILL.md), que es la fuente unica de las reglas.
 
 ## Estructura
 
 | Ruta | Contenido |
 |---|---|
-| [`SKILL.md`](SKILL.md) | Reglas duras, flujo principal, formato de salida e indice de la base de conocimiento |
-| [`workflows/`](workflows) | Pasos operativos por etapa |
-| [`references/`](references) | Referencias tecnicas y patrones |
-| [`knowledge/`](knowledge) | Catalogo de programas, patrones descubiertos, convenciones, capacidades verificadas y bitacora |
+| [`SKILL.md`](SKILL.md) | Reglas, flujo, que abrir segun la situacion y lista completa de referencias |
+| [`workflows/`](workflows) | Pasos operativos por etapa (analizar, proponer, implementar, revisar, convertir, verificar numeracion, capturar aprendizaje) |
+| [`references/`](references) | Lenguaje BBj, errores, documentacion oficial, convenciones, estructura de programas, interfaz, archivos, trampas, lecciones de mantenimiento e integraciones con el ERP |
+| [`knowledge/`](knowledge) | Catalogo de programas, patrones descubiertos, convenciones confirmadas, capacidades verificadas en el servidor y bitacora de conocimiento |
 | [`knowledge/inbox/`](knowledge/inbox) | Notas de aprendizaje pendientes de revision |
-| [`examples/`](examples) | Guias de captura de ejemplos por tema (logica de negocio, programas completos, base de datos, archivos, interfaces) |
-| [`tools/`](tools) | Herramientas de apoyo |
-| [`CHANGELOG.md`](CHANGELOG.md) | Historial de versiones |
-
-<details>
-<summary><b>Workflows</b></summary>
-
-- `analyze-requirement.md`: checklist de analisis del requerimiento.
-- `analyze-existing-program.md`: lectura de un programa existente.
-- `propose-change.md`: propuesta de cambio con riesgos y pruebas.
-- `implement-approved-change.md`: implementacion tras autorizacion.
-- `review-changes.md`: cierre y revision de impacto.
-- `verify-numbering-and-copies.md`: verificacion de numeracion y regla de dos copias.
-- `convert-metacaracter-to-graphic.md`: conversion de metacaracter a grafico.
-- `capture-learning.md`: captura automatica de aprendizajes a una rama de revision.
-
-</details>
-
-<details>
-<summary><b>References</b></summary>
-
-- **Lenguaje y estructura:** `bbj-language.md`, `bbj-error-codes.md`, `bbj-official-docs.md`, `program-structure.md`, `coding-conventions.md`, `version-compatibility.md`, `error-handling.md`.
-- **Datos y archivos:** `bbj-database.md`, `file-io-patterns.md`, `business-logic-patterns.md`.
-- **Interfaz y rutinas:** `ui-patterns.md`, `reusable-routines.md`, `metacaracter-to-graphic-simple.md`.
-- **Integracion con ERP externo:** `sales-integration-defontana.md`, `purchases-integration-defontana.md`.
-- **Trampas y dudas:** `bbj-pitfalls.md`, `unresolved-questions.md`.
-
-</details>
-
-<details>
-<summary><b>Knowledge</b></summary>
-
-- `source-program-catalog.md`: inventario de programas entregados por el usuario.
-- `discovered-patterns.md`: indice de patrones y su estado.
-- `user-conventions.md`: convenciones confirmadas por el usuario.
-- `verified-capabilities.md`: sintaxis y capacidades vistas funcionando.
-- `program-analysis-template.md`: plantilla para analizar un programa.
-- `knowledge-change-log.md`: bitacora de cambios de conocimiento.
-
-</details>
+| [`tools/`](tools) | Herramientas de apoyo (abajo) |
+| [`CHANGELOG.md`](CHANGELOG.md) | Versiones de la skill |
 
 ## Herramientas
 
@@ -138,7 +80,7 @@ El detalle completo esta en [`SKILL.md`](SKILL.md).
 
 ## Mantenimiento
 
-- Versionar cambios en Git; versiones en `CHANGELOG.md`.
-- Registrar en `knowledge/knowledge-change-log.md` cada cambio de reglas o conocimiento.
+- Versionar cambios en Git.
+- Dos registros con fines distintos: `CHANGELOG.md` dice **que cambio en la skill** por version (archivos, estructura, herramientas); `knowledge/knowledge-change-log.md` dice **que conocimiento cambio y con que evidencia** (fecha, fuente, aprobacion). Un cambio de conocimiento va en ambos; uno solo de estructura, solo en el CHANGELOG.
 - Los repositorios con datos del cliente son privados; no subir credenciales, tokens ni URLs con secretos.
 - Probar una solicitud de analisis antes de publicar cambios a la skill.

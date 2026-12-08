@@ -8,7 +8,7 @@ Si [doc] y [prod] no coinciden, manda [prod] y se registra la diferencia en [pre
 
 ## Limites
 - No inventar sintaxis ni funciones. Si un verbo, funcion u opcion no esta aqui ni en los programas del usuario, abrir su pagina oficial (patron de URL en [bbj-official-docs.md](./bbj-official-docs.md)) antes de proponerlo, y marcarlo *(sin verificar)*.
-- Ver tambien: [codigos de error](./bbj-error-codes.md), [trampas frecuentes](./bbj-pitfalls.md), [compatibilidad por version](./version-compatibility.md).
+- Ver tambien: [codigos de error](./bbj-error-codes.md), [trampas frecuentes](./bbj-pitfalls.md), [lecciones de mantenimiento](./maintenance-lessons.md), [capacidades verificadas](../knowledge/verified-capabilities.md), [compatibilidad por version](./version-compatibility.md).
 
 ---
 
@@ -90,7 +90,7 @@ Detalles:
   | `*ENDIF` | salta al final del bloque `IF..ENDIF` actual |
   Diferencia clave: en `X=1; READ (1,KEY=K$,DOM=*NEXT); X=2` un error deja `X=1` con `*NEXT` y llega a `X=2` con `*PROCEED`. *(sin verificar en servidor)*
 - **`ERR=` en funciones anidadas**: en `A$=STR(NUM(B$,ERR=1000)/X,ERR=2000)` un error dentro de `NUM(...)` va a 1000 y uno de `STR` va a 2000; si `NUM` no tuviera `ERR=`, su error lo tomaria el `ERR=2000` de la funcion externa (doc `commands/error_trapping_in_functions.htm`).
-- Un `ERR=`/`END=` con **etiqueta** inexistente es error de compilacion (Notes for Agents). Un salto a **numero de linea** inexistente sigue en la siguiente linea que exista ([prod], ver [trampas](./bbj-pitfalls.md)).
+- Un `ERR=`/`END=` con **etiqueta** inexistente es error de compilacion (Notes for Agents). Un salto a **numero de linea** inexistente sigue en la siguiente linea que exista ([prod], ver [lecciones de mantenimiento](./maintenance-lessons.md), pantallas de metacaracter).
 - El escape se reconoce solo al **iniciar un verbo**, durante E/S a dispositivos lentos (consola, impresora) y en `WAIT`/`LIST`/`DUMP`/`MERGE`; una E/S a disco termina antes. `TCB(19)` dice como se genero: 1 tecla de escape (Ctrl+C), 2 cierre de la ventana o Alt+F4, 4 Ctrl+Break en GUI, **8 se perdio la conexion del thin client**; `SETESC` lo vuelve a 0 (doc `commands/bbj-commands/tcb_function_bbj.htm`).
 - `ESCAPE` dentro de un programa llamado da error 38 salvo que `SETOPTS` byte 1 bit `$08$` este activo (asi lo hace la rutina DEPURAR del usuario).
 
@@ -200,24 +200,8 @@ Opciones de E/S (cualquier orden): `ERR=`, `END=`, `DOM=`, `KEY=`, `KNUM=`, `IND
 
 ---
 
-## Reglas verificadas en produccion (proyecto de compras, 2026-11)
-Cada una se comprobo con el programa corriendo en el servidor del usuario. Las marcadas *(sin verificar)* no.
-
-| Tema | Regla | Evidencia |
-|---|---|---|
-| Condicional | `IF cond THEN a; b` hace **condicional tambien a `b`**. Para un `ELSE` claro, partir en lineas numeradas distintas. | CON214 7120-7170, ADQ160 5407-5409 |
-| Bucle FOR | El cuerpo se ejecuta **una vez aunque el limite este superado**. Proteger con `IF N=0 THEN ...` antes. | defcomp op 7, op 8 |
-| SETERR | Salta como un GOTO: **no vuelve** a la rutina que fallo. No usar `RETURN` tras un error atrapado con SETERR. | consulta_detalle_compra, error ERR=27 |
-| ENTER | `ENTER ...,ERR=*next` absorbe parametros de mas: permite llamar con firmas ampliadas sin romper llamadores antiguos. | ADQ160 0007 (`LLAMADA`, `LLAMADA$`) |
-| CALL a programas ajenos | **No poner `ERR=` al final** de un `CALL` a un programa que no es tuyo: oculta errores reales. | CALL "GDIGVE" (regla del usuario) |
-| STBL | `STBL("!VAR")` comparte variables entre programas; se usa para interruptores de prueba. | consulta_compras 3016 |
-| Directivas de lista | Vaciar un `LISTBUTTON` es `'LISTCLR'(id)`, **no** `LISTCLEAR`. Agregar: `'LISTADD'(id,-1,texto)`. Seleccionar: `'LISTSEL'(id,n)`. | GPERIODO 0040-0055 |
-| Mascaras | Usar una mascara de `STR(x:M$)` sin haberla definido da **ERROR=43 (Mask is empty)**. Definirla al iniciar. | CON214 0009 |
-| Listas Java | `new java.util.ArrayList()`; `get()`, `add()`, `size()`. | CON214 6014 |
-| Grilla ordenable | `Grid!.setAllColumnsUserSortable(1,ERR=*NEXT)` activa el orden por clic en el encabezado. Apagarlo con `(0)` **no deshace** un orden ya aplicado. *(firma documentada como `setAllColumnsUserSortable(boolean)`, BBj 6.00+; probado en produccion)* | CON214 0020, 6037 |
-| Eventos de grilla | Los eventos de la grilla (`ON_GRID_MOUSE_DOWN`, `ON_GRID_MOUSE_UP`) disparan solo en filas. **El clic en el encabezado se atrapa en el objeto encabezado**: `Header!=Grid!.getColumnHeader()` y `Header!.setCallback(Header!.ON_GRID_MOUSE_UP,"RUTINA")`; `getColumn()` del evento da la columna (requiere `COLUMNHEAD` con id en el `.arc`). | Log de produccion CON214; AUTCARGA 0028, 19195 (2026-12-05) |
-| Clic en fila | `Grid!.setCallback(Grid!.ON_GRID_MOUSE_UP,"CLIC_FILA")` y `FILA=BBjAPI().getLastEvent().getRow()`. Validar `FILA<0 OR FILA>=N` (clic fuera de los datos). | AUTCARGA 0027, 2005-2050 |
-| Tooltip por celda | `Grid!.setToolTipText(fila,col,texto)` (doc: BBj 9.00+). El texto **acepta HTML** aunque la doc no lo diga: `"<html><font size='5'><b>Dato:</b> ...<br>...</font></html>"` (comillas simples dentro del string). No hay metodo para fuente, color o demora del tooltip. | AUTCARGA 1090, 1185 |
+## Reglas probadas en produccion
+El registro de lo que se vio funcionar (o fallar) en el servidor del usuario esta en [capacidades verificadas](../knowledge/verified-capabilities.md): capacidades, sintaxis y la tabla "Reglas de lenguaje probadas en produccion" (IF con `;`, FOR que corre una vez, SETERR sin RETURN, ENTER con `ERR=*next`, `ERR=` en CALL ajenos, STBL, mascara vacia). Aqui solo se marca [prod] cuando ayuda a entender una regla.
 
 ## Cuando se ordena una grilla
 Al ordenar por columna, la **posicion de la fila deja de coincidir** con la del arreglo en memoria. No usar `getRow()` como indice: buscar el registro por una clave (por ejemplo RUT + tipo + numero) leida de la propia fila. Alternativa documentada *(sin verificar en servidor)*: convertir con `Grid!.getRowModelIndexFromViewIndex(FILA)`; probar primero si `getRow()` ya entrega la fila de modelo (ordenar, hacer clic y comparar `getCellText` con lo que se ve).

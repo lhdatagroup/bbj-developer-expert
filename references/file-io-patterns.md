@@ -1,6 +1,6 @@
-# File I/O Patterns
+# File I/O and Data Patterns
 
-Patrones de manejo de archivos en BBj observados en codigo real.
+Patrones de manejo de archivos y de acceso a datos en BBj observados en codigo real (antes repartidos con `bbj-database.md`).
 
 ## Puntos de analisis
 - OPEN/CLOSE y control de canales.
@@ -10,7 +10,6 @@ Patrones de manejo de archivos en BBj observados en codigo real.
 ## Ficha
 | Patron | Programa | Riesgo | Buen uso | Confianza |
 |---|---|---|---|---|
-| PENDIENTE | PENDIENTE | PENDIENTE | PENDIENTE | pendiente |
 
 ## Patron: listado externo guardado en MKEYED (verificado)
 - Un servicio lento se consulta una vez y su resultado se guarda; la pantalla lee del archivo.
@@ -23,3 +22,30 @@ Patrones de manejo de archivos en BBj observados en codigo real.
 
 ## Patron: archivos con sufijo de anio
 `OPEN (ch,ERR=lbl)"MAECOST."+AP$` con `AP$="26"`. Si no abre, el canal queda en 0 y la salida muestra solo el codigo. Los nombres (cuenta, centro, item) se leen aparte y se agregan como campos extra a la linea.
+
+## Acceso a datos y maestros
+Patrones de acceso a datos observados en el entorno del usuario.
+
+### Que registrar
+- Apertura de archivos/tablas y selecciones de datos.
+- Uso de SQL, cursores, claves e indices cuando aplique.
+- Operaciones de insercion/actualizacion/eliminacion.
+- Manejo de errores de base de datos.
+- Estructura del maestro usado por ayudas UI: key/knum, largo de codigo, posicion de descripcion y layout de registro.
+
+### Ficha de patron
+- Nombre:
+- Programa fuente:
+- Seccion/rutina:
+- Fragmento minimo:
+- Riesgos:
+- Confianza:
+
+### Regla
+No asumir motores externos (MySQL/PostgreSQL/etc.) sin evidencia.
+No asumir layout de archivo maestro sin formato verificable.
+
+### Nota sobre formatos externos (.doc/.docx)
+Si el layout llega en Word y no es legible como texto en el entorno de analisis:
+- Marcar la estructura como pendiente de confirmar.
+- Solicitar version legible (txt/markdown/pdf) o tabla de campos exportada.

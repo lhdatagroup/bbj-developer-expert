@@ -1,6 +1,6 @@
 # Knowledge Change Log
 
-Bitacora de actualizaciones de la skill y su base de conocimiento.
+Bitacora del conocimiento BBj: que regla o dato cambio, por que y con que evidencia. Los cambios de estructura de la skill (archivos, herramientas) van solo en `CHANGELOG.md`.
 
 ## Entradas
 | Fecha | Archivo | Cambio | Motivo | Fuente/Programa | Aprobado por usuario |
@@ -27,6 +27,7 @@ Bitacora de actualizaciones de la skill y su base de conocimiento.
 | 2026-12-05 | references/bbj-language.md, ui-patterns.md, business-logic-patterns.md, bbj-pitfalls.md, version-compatibility.md, workflows/verify-numbering-and-copies.md, knowledge/verified-capabilities.md, user-conventions.md | Integra la nota de AUTCARGA: clic en fila y en encabezado de grilla, tooltip HTML por celda, pantalla para usuarios mayores, regeneradores con la misma clave de lote, comparacion de claves de distinto largo, verificar la copia probada. Se corrige la regla "la grilla no tiene clic en el encabezado": se atrapa con getColumnHeader | Revision del buzon | Nota de aprendizaje 2026-12-05, AUTCARGA/PRO430 | si |
 | 2026-12-06 | references/bbj-language.md, bbj-pitfalls.md, bbj-official-docs.md, version-compatibility.md, bbj-error-codes.md, unresolved-questions.md, tools/bbj_doc.py, SKILL.md, CHANGELOG.md | Conocimiento de la documentacion oficial completa (WebHelp) y Notes for Agents; herramienta de consulta de la doc; correcciones de SWITCH y setAllColumnsUserSortable | Pedido del usuario: aprender lo mas posible de BBj | documentation.basis.cloud/BASISHelp/WebHelp (unas 150 paginas leidas) | si (pedido explicito) |
 | 2026-12-07 | SKILL.md, README.md, knowledge/verified-capabilities.md, workflows/implement-approved-change.md, references/ (ASCII) | Auditoria de estructura: descripcion, sincronizacion del repo de la skill, tabla de que abrir, coherencia de setAllColumnsUserSortable, ASCII | Pedido del usuario (A1, A2, A4, M1, M2, B2, B5) | Auditoria con skill-creator | si |
+| 2026-12-07 | knowledge/verified-capabilities.md, references/bbj-language.md, bbj-error-codes.md, bbj-pitfalls.md, maintenance-lessons.md, file-io-patterns.md, business-logic-patterns.md | Reorganizacion sin cambio de contenido: un solo registro de lo probado en el servidor, trampas separadas de lecciones de trabajo, archivos plantilla unidos | Pedido del usuario (M3-M7) | Auditoria con skill-creator | si |
 
 ## Regla
 No reemplazar conocimiento previo sin registrar motivo y evidencia.

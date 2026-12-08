@@ -7,15 +7,15 @@ Caracteristicas BBj verificadas por documentacion oficial BASIS o por evidencia 
 |---|---|---|---|---|
 | Integracion con clases Java via use/declare | 20+ (pendiente confirmar detalle) | observada en codigo | Programas de referencia del usuario | Verificar documentacion oficial por version |
 
-| `setAllColumnsUserSortable(1)` en una grilla | 22.14 | probada en produccion | Servidor del usuario + doc BBjStandardGrid | Documentado como `setAllColumnsUserSortable(boolean)` desde BBj 6.00. Apagar con (0) no deshace el orden aplicado |
-| `ON_GRID_MOUSE_DOWN` / `ON_GRID_SELECT_COLUMN` | 22.14 | probada en produccion | Logs del usuario | Registrados en la grilla disparan en filas, **no** en el encabezado (para el encabezado ver `getColumnHeader`) |
-| `Grid!.setCallback(Grid!.ON_GRID_MOUSE_UP,...)` + `getLastEvent().getRow()` para marcar con un clic | 22.14 | probada en servidor | AUTCARGA 0027, 2005-2050 | La casilla debe ser NO editable (`setCellEditable(f,0,0)`, `setGridEditable(0)`); si no, cambia dos veces |
+| `setAllColumnsUserSortable(1)` en una grilla | 22.14 | probada en produccion | Servidor del usuario (CON214 0020, 6037) + doc BBjStandardGrid | Se usa como `Grid!.setAllColumnsUserSortable(1,ERR=*NEXT)`. Documentado como `setAllColumnsUserSortable(boolean)` desde BBj 6.00. Apagar con (0) no deshace el orden aplicado |
+| `ON_GRID_MOUSE_DOWN` / `ON_GRID_MOUSE_UP` / `ON_GRID_SELECT_COLUMN` | 22.14 | probada en produccion | Logs del usuario (CON214) | Registrados en la grilla disparan en filas, **no** en el encabezado (para el encabezado ver `getColumnHeader`) |
+| `Grid!.setCallback(Grid!.ON_GRID_MOUSE_UP,...)` + `getLastEvent().getRow()` para marcar con un clic | 22.14 | probada en servidor | AUTCARGA 0027, 2005-2050 | La casilla debe ser NO editable (`setCellEditable(f,0,0)`, `setGridEditable(0)`); si no, cambia dos veces. Validar `FILA<0 OR FILA>=N` (clic fuera de los datos). Con la grilla ordenada ver `bbj-language.md`, "Cuando se ordena una grilla" |
 | `Header!=Grid!.getColumnHeader()` + `Header!.setCallback(Header!.ON_GRID_MOUSE_UP,...)` y `getColumn()` | 22.14 | probada en servidor | AUTCARGA 0028, 19195; autcarga.arc `COLUMNHEAD 34, 7004` | Clic en el encabezado; requiere id de encabezado en el `.arc`. Sin casilla de check en el encabezado: texto `"[X] Todas"` / `"[  ] Todas"` |
 | `Header!.setToolTipText(col,texto)` | 22.14 | probada en servidor | AUTCARGA 19195 | |
-| `Grid!.setToolTipText(fila,col,texto)` con HTML (`<html><font size='5'><b>..</b><br>..`) | 22.14 | probada en servidor | AUTCARGA 1090, 1185 | HTML no documentado para tooltips de grilla, pero funciona |
+| `Grid!.setToolTipText(fila,col,texto)` con HTML (`<html><font size='5'><b>..</b><br>..`) | 22.14 | probada en servidor | AUTCARGA 1090, 1185 | HTML no documentado para tooltips de grilla, pero funciona (comillas simples dentro del string). Tooltip por celda documentado desde BBj 9.00. No hay metodo para fuente, color o demora del tooltip |
 | Cambiar texto e icono de un boton de menu en ejecucion (`setText`, `setImage`) | 22.14 | probada en servidor | AUTCARGA 9455-9487 | Un boton con funcion distinta segun la vista |
-| `'LISTCLR'` para vaciar un `LISTBUTTON` | 22.14 | codigo del usuario | GPERIODO.bbj 0040 | `LISTCLEAR` no se uso |
-| `java.util.ArrayList`/`TreeMap` desde BBj | 22.14 | probada en produccion | CON214, defcomp | `new java.util.ArrayList()`, `get`, `add`, `size` |
+| `'LISTCLR'` para vaciar un `LISTBUTTON` | 22.14 | codigo del usuario | GPERIODO.bbj 0040-0055 | `LISTCLEAR` no se uso. Agregar: `'LISTADD'(id,-1,texto)`; seleccionar: `'LISTSEL'(id,n)` |
+| `java.util.ArrayList`/`TreeMap` desde BBj | 22.14 | probada en produccion | CON214 6014, defcomp | `new java.util.ArrayList()`, `get`, `add`, `size` |
 | Ventana `INVISIBLE` en `.arc` + `setVisible(1)` | 22.14 | probada en produccion | con214.arc, adq160.arc | Evita ver como se dibuja la pantalla |
 | `Window!.getControl(n).setVisible(0/1)` para mostrar u ocultar un panel de controles | 22.14 | probada en servidor | MAE330 8000-9240 | Panel de copia en la misma ventana, funciona |
 | `GZOOMLH.bbj` con MAEPROD en pantalla grafica | 22.14 | probada en servidor | ADQ160 2821, MAE330 0915 | Funciona en MAE330 |
@@ -41,6 +41,19 @@ Caracteristicas BBj verificadas por documentacion oficial BASIS o por evidencia 
 | `FIND` con clave inexistente no mueve el puntero; `READ` lo deja en la siguiente | todas | documentacion oficial | FIND / READ Verb | |
 | `ERRMES(-1)` devuelve el ultimo mensaje de error | BBj | documentacion oficial | ERRMES - BBj | Incluye el texto de excepciones Java |
 | Sufijo `@` en clase Java = objeto en el PC del cliente | 8.00+ | documentacion oficial + probado | DECLARE Verb, MAE330 | `java.awt.Desktop@` abre archivos en el PC del usuario |
+
+## Reglas de lenguaje probadas en produccion (proyecto de compras, 2026-11)
+Cada una se comprobo con el programa corriendo en el servidor del usuario. Su explicacion segun la documentacion esta en `references/bbj-language.md`.
+
+| Tema | Regla | Evidencia |
+|---|---|---|
+| Condicional | `IF cond THEN a; b` hace **condicional tambien a `b`**. Para un `ELSE` claro, partir en lineas numeradas distintas. | CON214 7120-7170, ADQ160 5407-5409 |
+| Bucle FOR | El cuerpo se ejecuta **una vez aunque el limite este superado**. Proteger con `IF N=0 THEN ...` antes. | defcomp op 7, op 8 |
+| SETERR | Salta como un GOTO: **no vuelve** a la rutina que fallo. No usar `RETURN` tras un error atrapado con SETERR. | consulta_detalle_compra, error ERR=27 |
+| ENTER | `ENTER ...,ERR=*next` absorbe parametros de mas: permite llamar con firmas ampliadas sin romper llamadores antiguos. | ADQ160 0007 (`LLAMADA`, `LLAMADA$`) |
+| CALL a programas ajenos | **No poner `ERR=` al final** de un `CALL` a un programa que no es tuyo: oculta errores reales. | CALL "GDIGVE" (regla del usuario) |
+| STBL | `STBL("!VAR")` comparte variables entre programas; se usa para interruptores de prueba. | consulta_compras 3016 |
+| Mascaras | Usar una mascara de `STR(x:M$)` sin haberla definido da **ERROR=43 (Mask is empty)**. Definirla al iniciar. | CON214 0009 |
 
 ## Politica
 - No promover una hipotesis a capacidad verificada sin fuente confiable.

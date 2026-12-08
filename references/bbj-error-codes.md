@@ -60,3 +60,23 @@ Los numeros 0-255 son de BASIS; 256-1024 quedan para `THROW` del programador.
 2. Ubicar la linea por numeracion interna (`tools/check_bbj_numbering.py` si hay dudas de saltos).
 3. Revisar el orden de captura (ver [lenguaje, seccion 6](./bbj-language.md)): un `ERR=` en un `CALL` puede estar mostrando el error de otro programa.
 4. Un error que no corresponde a la linea suele venir de un salto a una linea inexistente o de un `SETERR` ya consumido (vuelve a 0 tras el primer salto).
+
+## Manejo de errores en los programas del usuario
+Reglas del lenguaje (orden de captura, `SETERR` que vuelve a 0, `SETESC`, `ERR=` en `CALL`, funciones utiles en la rutina de error): [lenguaje, seccion 6](./bbj-language.md). Aqui va lo visto en codigo real.
+
+### Observacion inicial
+En referencias vistas aparecen rutinas de error que retornan JSON en servlets y controlan errores de I/O/SQL.
+
+### Errores vistos en un proyecto real (compras, 2026-11) y su causa
+| Sintoma | Causa | Arreglo |
+|---|---|---|
+| ERROR=17 `No control with id N in context 0` | Contexto de ventana cambiado antes de un `CALL` a otra pantalla | No tocar el contexto antes del CALL; guardar y restaurar |
+| ERROR=29 `Duplicate ID` al crear una ventana | Id de `COLUMNHEAD` repetido en el `.arc` | Id unico por grilla |
+| ERROR=43 `Mask is empty` | Mascara de `STR(x:M$)` sin definir | Definir al inicio |
+| ERR=27 al mostrar una factura exenta | Lista de impuestos vacia + `RETURN` desde una rutina atrapada por `SETERR` | Guardas contra listas vacias y `GOTO` al cierre |
+| La clave llegaba mas larga de lo esperado y la pantalla hija la descartaba | Una operacion devolvia mas campos y se tomaba "todo lo que sigue" | Cortar en el primer separador `CHR(9)` |
+| Un aviso no salia | Un `GOTO` previo saltaba por encima del punto de aviso | Colocar el aviso en un punto por el que siempre se pasa |
+| Salto a numero de linea inexistente tras limpiar | Se borro una linea que era destino de `DOM=`/`ERR=` | Verificar destinos antes de borrar |
+
+### Al limpiar trazas de depuracion
+Una traza (`println`) puede ser **destino de un `DOM=` o `ERR=`**. Antes de borrarla, buscar saltos a su numero; si existe, dejar la linea como `REM`.
