@@ -46,7 +46,7 @@ Primero se entiende y se propone; sin aprobacion explicita no se edita nada. Los
 | Ruta | Contenido |
 |---|---|
 | [`SKILL.md`](SKILL.md) | Reglas, flujo, que abrir segun la situacion y lista completa de referencias |
-| [`workflows/`](workflows) | Pasos operativos por etapa (analizar, proponer, implementar, revisar, convertir, verificar numeracion, capturar aprendizaje) |
+| [`workflows/`](workflows) | Pasos operativos por etapa (analizar, proponer, implementar, revisar, convertir, verificar numeracion, configurar BBj local, capturar aprendizaje) |
 | [`references/`](references) | Lenguaje BBj, errores, documentacion oficial, convenciones, estructura de programas, interfaz, archivos, trampas, lecciones de mantenimiento e integraciones con el ERP |
 | [`knowledge/`](knowledge) | Catalogo de programas, patrones descubiertos, convenciones confirmadas, capacidades verificadas en el servidor y bitacora de conocimiento |
 | [`knowledge/inbox/`](knowledge/inbox) | Notas de aprendizaje pendientes de revision |
@@ -60,8 +60,8 @@ Primero se entiende y se propone; sin aprobacion explicita no se edita nada. Los
 | `tools/check_bbj_numbering.py <archivo.bbj> [...]` | Verifica numeracion ascendente, ASCII y destinos de salto. |
 | `tools/save_learning.py --title T --body-file F` | Crea la rama `aprendizaje/AAAA-MM-DD-slug` desde `origin/master`, hace commit solo de `knowledge/inbox/...md` y la sube. Rechaza patrones comunes de credenciales. `--no-push` deja solo el commit local. |
 | `tools/bbj_doc.py buscar <texto>` / `tools/bbj_doc.py pagina <ruta>` | Busca en el indice de la documentacion oficial BASIS y muestra una pagina como texto, con su URL. |
-| `tools/bbj_probar.py <fragmento.txt>` | Corre un trozo de codigo BBj en el BBj local (`/Applications/bbx` o `BBJ_HOME`): `bbjcpl -N` y `bbj -q` en una carpeta temporal; muestra lo escrito con `SALIDA!.write` o el `ERROR=n en linea m`. Si hace falta, levanta BBj y la licencia con `bbj_local.py`. |
-| `tools/bbj_local.py estado\|iniciar\|detener` | Revisa, levanta o baja el BBj local con la licencia del servidor: tunel SSH (alias `bbj-licencia` de `~/.ssh/config`, llave restringida, sin clave) y BBjServices. |
+| `tools/bbj_probar.py <fragmento.txt>` | Corre un trozo de codigo BBj en el BBj local (carpeta estandar de cada sistema o `BBJ_HOME`): `bbjcpl -N` y `bbj -q` en una carpeta temporal; muestra lo escrito con `SALIDA!.write` o el `ERROR=n en linea m`. Si hace falta, levanta BBj y la licencia con `bbj_local.py`. |
+| `tools/bbj_local.py configurar\|estado\|iniciar\|detener` | Prepara un equipo una vez (Mac, Linux o Windows; Windows sin probar; ver `workflows/setup-local-bbj.md`) y revisa, levanta o baja el BBj local con la licencia del servidor: tunel SSH (alias `bbj-licencia` de `~/.ssh/config`, llave restringida, sin clave) y BBjServices. |
 | `tools/learning_hook.py` | Hook `Stop` de Claude Code. Si la sesion uso la skill y hubo varias llamadas a herramientas, pide cerrar con la captura de aprendizaje. |
 
 ## Ciclo de aprendizaje

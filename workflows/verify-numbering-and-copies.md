@@ -18,6 +18,7 @@ Revisa `GOTO`, `GOSUB`, `EXITTO`, `SETERR`, `SETESC`, `DOM=`, `ERR=`, `END=`, to
 - El orden de lineas con numeros de menos de 4 o mas de 5 digitos.
 
 ## BBj local en el Mac del usuario
+Para configurarlo en otro equipo ver [configurar BBj local](./setup-local-bbj.md).
 BBj 26.03 en `/Applications/bbx`, con licencia pedida al servidor de licencias de la empresa por un tunel SSH (puerto local 27100 -> 27000 del servidor; `cfg/blsclient.conf` apunta a `localhost:27100` y `cfg/certificate.bls` es el de produccion).
 - `tools/bbj_local.py estado` muestra tunel, BBjServices y licencia; `iniciar` los levanta y espera la licencia; `detener` los baja. `bbj_probar.py` llama a `iniciar` solo.
 - El tunel usa el alias `bbj-licencia` de `~/.ssh/config` y la llave `~/.ssh/bbj_licencia`, restringida en el servidor a reenviar `localhost:27000`. No hay clave guardada ni pedida (`BatchMode`): si la llave falta, falla y se informa al usuario. Nunca pedir ni guardar la clave de root.

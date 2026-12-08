@@ -2,6 +2,14 @@
 
 Que cambio en la skill, por version (archivos, estructura, herramientas). El conocimiento BBj que cambia y su evidencia se registra ademas en `knowledge/knowledge-change-log.md`.
 
+## [0.8.1] - 2026-12-08
+### Added
+- `workflows/setup-local-bbj.md`: configurar BBj local con la licencia del servidor en otro equipo (pasos de cada persona y del administrador, tabla de fallas, como quitar el acceso).
+- `tools/bbj_local.py configurar --servidor IP --puerto-ssh N`: respalda y ajusta `blsclient.conf`, crea la llave propia, agrega el alias a `~/.ssh/config` y muestra la linea para el servidor y el `scp` del certificado; repetirlo no cambia lo hecho. La IP no se guarda en la skill.
+### Changed
+- `tools/bbj_local.py` y `tools/bbj_probar.py` funcionan en Mac, Linux y Windows (carpeta de BBj, nombres de programas, tunel en segundo plano y arranque de BBjServices por sistema). Windows sin probar.
+- `SKILL.md`, `README.md`, `workflows/verify-numbering-and-copies.md`: referencias al workflow nuevo.
+
 ## [0.8.0] - 2026-12-08
 ### Added
 - `tools/bbj_probar.py`: corre un trozo de codigo BBj en el BBj local (`bbjcpl -N` y `bbj -q` en una carpeta temporal) y muestra el resultado o el `ERROR=n en linea m`; si hace falta levanta BBj y la licencia.
