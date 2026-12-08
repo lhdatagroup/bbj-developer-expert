@@ -10,6 +10,9 @@ Si [doc] y [prod] no coinciden, manda [prod] y se registra la diferencia en [pre
 - No inventar sintaxis ni funciones. Si un verbo, funcion u opcion no esta aqui ni en los programas del usuario, abrir su pagina oficial (patron de URL en [bbj-official-docs.md](./bbj-official-docs.md)) antes de proponerlo, y marcarlo *(sin verificar)*.
 - Ver tambien: [codigos de error](./bbj-error-codes.md), [trampas frecuentes](./bbj-pitfalls.md), [lecciones de mantenimiento](./maintenance-lessons.md), [capacidades verificadas](../knowledge/verified-capabilities.md), [compatibilidad por version](./version-compatibility.md).
 
+## Indice
+[1 IF/THEN/ELSE/FI](#1-if--then--else--fi-doc) - [2 Bucles y pila FOR/GOSUB/WHILE](#2-bucles-y-la-pila-forgosubwhile-doc) - [3 SWITCH](#3-switch--case--swend-doc) - [4 GOSUB, callbacks y EXITTO](#4-gosub-callbacks-y-exitto-doc) - [5 CALL y ENTER](#5-call-y-enter-doc) - [6 Errores: captura, SETERR, RETRY](#6-errores-orden-de-captura-seterr-retry-doc) - [7 Archivos keyed](#7-archivos-keyed-read-find-extract-write-remove-doc) - [8 Strings, numeros y mascaras](#8-strings-numeros-y-mascaras-doc) - [8b Precision y redondeo](#8b-precision-y-redondeo-doc) - [9 Fechas](#9-fechas-doc) - [10 Java y objetos](#10-java-y-objetos-doc) - [11 STBL, TCB, SETOPTS](#11-stbl-tcb-setopts-doc) - [12 Interfaz grafica](#12-interfaz-grafica-doc) ([Grillas](#grillas-bbjstandardgrid-doc)) - [13 INPUT, ON GOTO y estructura](#13-input-on-goto-y-estructura-de-sentencias-doc) - [14 Herramientas de BASIS](#14-herramientas-de-verificacion-de-basis-doc) - [Reglas probadas en produccion](#reglas-probadas-en-produccion) - [Cuando se ordena una grilla](#cuando-se-ordena-una-grilla)
+
 ---
 
 ## 1. IF / THEN / ELSE / FI [doc]

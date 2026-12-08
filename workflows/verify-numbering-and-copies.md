@@ -10,6 +10,12 @@ Despues de **cada** edicion de un programa BBj con numeracion interna, y antes d
 4. Al insertar una linea, usar un **hueco numerico libre** entre sus vecinas; no repetir un numero ni dejarla fuera de orden.
 5. Resumen final: "correlacion de numeracion verificada" y que se probo / que no.
 
+## Limites de check_bbj_numbering.py (revisar a mano)
+Revisa `GOTO`, `GOSUB`, `EXITTO`, `SETERR`, `SETESC`, `DOM=`, `ERR=`, `END=`, todos los destinos de `ON X GOTO/GOSUB a,b,c` y las listas de salto de `INPUT` (`"E"=4400`), e ignora lo escrito despues de un `REM` y dentro de textos entre comillas. No revisa:
+- Etiquetas (`ERR=*NEXT`, `GOTO ETIQUETA`) ni entradas `CALL "prog::etiqueta"`.
+- Si un salto roto ya venia en el original: correrla tambien sobre la copia original y comparar (paso 2).
+- El orden de lineas con numeros de menos de 4 o mas de 5 digitos.
+
 ## Regla de dos copias
 Cuando existe una **copia de trabajo** (en git) y una **copia en uso** (servidor):
 - Editar solo la copia de trabajo.

@@ -2,6 +2,13 @@
 
 Que cambio en la skill, por version (archivos, estructura, herramientas). El conocimiento BBj que cambia y su evidencia se registra ademas en `knowledge/knowledge-change-log.md`.
 
+## [0.7.2] - 2026-12-08
+### Changed
+- `SKILL.md`: reglas duras agrupadas en bloques (Evidencia, Alcance del cambio, Numeracion de lineas, Git, Idioma) con una linea de motivo cada uno, sin cambiar ninguna regla; las dos reglas de git quedan en una. Herramientas separadas de la configuracion (`learning_hook.py` es un hook, no lo ejecuta Claude).
+- `tools/check_bbj_numbering.py`: revisa tambien `EXITTO`, `SETERR`, `SETESC`, todos los destinos de `ON ... GOTO/GOSUB` y las listas de salto de `INPUT`; ignora comentarios `REM` y textos entre comillas, y ya no confunde `T_ERR=1` con `ERR=1`. Se corrige su ayuda, que decia informar aparte los saltos que ya traia el original (no lo hacia). Probada sobre 103 programas: 16 avisos falsos menos y saltos rotos reales nuevos en 21 (por ejemplo destinos de `INPUT` y de `ON GOTO`).
+- `workflows/verify-numbering-and-copies.md`: limites de la herramienta.
+- `references/bbj-language.md`: indice con enlaces.
+
 ## [0.7.1] - 2026-12-08
 ### Changed
 - `SKILL.md`, REVIEW FIRST: define que cuenta como aprobacion (solo un "si" despues de ver la propuesta; un pedido directo o una pregunta no autorizan a editar) y que la regla aplica tambien a los archivos de la skill, salvo la nota de `tools/save_learning.py`.

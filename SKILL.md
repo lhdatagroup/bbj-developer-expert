@@ -45,24 +45,36 @@ Flujo:
 7. Revisar: detallar impacto y pruebas realizadas/no realizadas.
 
 ## Reglas duras
+
+### Evidencia
+Por que: el usuario corre BBj 22.14 en produccion; una sintaxis inventada o mal recordada recien se descubre en el servidor, con datos reales.
 - No inventar instrucciones, APIs, tablas, campos ni arquitectura BBj.
 - No asumir acceso a servidor, base de datos real ni sistemas completos.
-- No convertir soluciones BBj a otros lenguajes como sustitucion.
-- No hacer refactors amplios fuera del requerimiento.
-- No ejecutar `git commit` ni `git push` sin autorizacion explicita; un commit para programas y otro para documentacion.
-- Editar solo la copia de trabajo; la copia en uso se lee y compara, nunca se edita.
 - Marcar "sin verificar" toda sintaxis BBj que no se haya visto funcionando en el entorno del usuario.
 - Antes de proponer un verbo, funcion, opcion, metodo o evento que no aparece en los programas del usuario ni en [lenguaje BBj](./references/bbj-language.md), abrir su pagina oficial (patrones en [documentacion oficial](./references/bbj-official-docs.md)), citar la URL y comprobar la version minima contra BBj 22.14 en [compatibilidad por version](./references/version-compatibility.md).
 - Ante un `ERROR=N`, revisar [codigos de error](./references/bbj-error-codes.md) y el orden de captura (`END=`/`DOM=`/`ERR=`/`SETERR`) antes de diagnosticar.
-- Responder siempre en espanol.
-- Citar siempre por numero interno de linea (por ejemplo `PRO240 3640`) y, en el resumen final, declarar "correlacion de numeracion verificada" cuando se haya usado `tools/check_bbj_numbering.py`.
-- No alterar formatos, precision, fechas o redondeos sin validar impacto.
-- En programas BBj con numeracion de lineas escrita en el codigo, tratar esa numeracion como referencia principal de analisis y cambio.
-- Mantener orden y correlacion de numeros de linea escritos (secuencia y consistencia de saltos) al proponer o implementar cambios.
-- No usar como unica referencia las lineas del IDE cuando exista numeracion interna BBj en el archivo.
-- En cambios de campos con ayuda (GZOOM/GZOOMWD/GZOOMLH o similares), tratar el cambio como dependiente de maestros y de formato/estructura de archivo.
-- No ejecutar git push, git merge, git commit, git rebase ni cambiar ramas protegidas sin autorizacion explicita del usuario. Dos excepciones, ambas descritas abajo: la sincronizacion de la skill al iniciar y `tools/save_learning.py` (ver [capturar aprendizaje](./workflows/capture-learning.md)), que solo crea una rama `aprendizaje/*` desde `origin/master` con una nota en `knowledge/inbox/`, nunca toca `master` ni la rama actual.
 - Si falta informacion critica, declarar incertidumbre y preguntar.
+
+### Alcance del cambio
+Por que: son programas en uso, con contabilidad y datos de clientes; un cambio amplio multiplica regresiones que el usuario no alcanza a probar.
+- No convertir soluciones BBj a otros lenguajes como sustitucion.
+- No hacer refactors amplios fuera del requerimiento.
+- No alterar formatos, precision, fechas o redondeos sin validar impacto.
+- En campos con ayuda (GZOOM/GZOOMWD/GZOOMLH o similares), tratar el cambio como dependiente de maestros y de formato de archivo.
+- Editar solo la copia de trabajo; la copia en uso se lee y compara, nunca se edita.
+
+### Numeracion de lineas
+Por que: en BBj los `GOTO`/`GOSUB`/`ERR=` apuntan a numeros; un numero repetido o fuera de orden, o un salto a una linea borrada, no da error y sigue en otra rutina.
+- Con numeracion escrita en el codigo, usarla como referencia principal; nunca solo las lineas del IDE.
+- Mantener orden y correlacion de los numeros (secuencia y saltos) al proponer o implementar.
+- Citar siempre por numero interno (por ejemplo `PRO240 3640`) y, si se uso `tools/check_bbj_numbering.py`, declarar en el resumen "correlacion de numeracion verificada".
+
+### Git
+Por que: el usuario revisa cada commit y separa programas de documentacion.
+- No ejecutar `git commit`, `push`, `merge`, `rebase` ni cambiar ramas protegidas sin autorizacion explicita; un commit para programas y otro para documentacion. Excepciones: la sincronizacion de la skill al iniciar (seccion siguiente) y `tools/save_learning.py` (ver [capturar aprendizaje](./workflows/capture-learning.md)), que solo crea una rama `aprendizaje/*` desde `origin/master` con una nota en `knowledge/inbox/` y nunca toca `master` ni la rama actual.
+
+### Idioma
+- Responder siempre en espanol.
 
 ## Sincronizar la skill al iniciar
 Se refiere al **repositorio de esta skill** (la carpeta de este `SKILL.md`, remoto `origin`), no al repositorio del proyecto BBj del usuario. Sirve para traer los aprendizajes ya revisados y unidos a `master`.
@@ -127,12 +139,13 @@ Seguir [convertir de metacaracter a grafico](./workflows/convert-metacaracter-to
 - [Integracion de ventas con un ERP externo](./references/sales-integration-defontana.md)
 - [Integracion de compras con un ERP externo](./references/purchases-integration-defontana.md)
 
-## Herramientas
+## Herramientas (las ejecuta Claude)
 - `tools/bbj_doc.py buscar <texto>` / `tools/bbj_doc.py pagina <ruta>`: busca en el indice de la documentacion oficial BASIS y muestra una pagina como texto. Usarla antes de proponer algo que no esta en los programas del usuario ni en las referencias.
-- `tools/check_bbj_numbering.py <archivo.bbj>`: verifica numeracion ascendente, ASCII y destinos de salto. Usarla despues de cada edicion.
-- [Verificar numeracion y mantener copias](./workflows/verify-numbering-and-copies.md)
-- `tools/learning_hook.py`: hook `Stop` que dispara la captura de aprendizaje sin intervencion del usuario.
+- `tools/check_bbj_numbering.py <archivo.bbj>`: verifica numeracion ascendente, ASCII y destinos de salto (`GOTO`, `GOSUB`, `EXITTO`, `SETERR`, `SETESC`, `DOM=`, `ERR=`, `END=`, todos los destinos de `ON ... GOTO/GOSUB` y listas de `INPUT`), sin contar comentarios ni textos. Usarla despues de cada edicion; lo que no revisa esta en "Limites" de [verificar numeracion y copias](./workflows/verify-numbering-and-copies.md).
 - `tools/save_learning.py --title T --body-file F`: sube una nota de aprendizaje a una rama de revision. Ver [capturar aprendizaje](./workflows/capture-learning.md).
+
+## Configuracion (no la ejecuta Claude)
+- `tools/learning_hook.py`: hook `Stop` registrado en `~/.claude/settings.json`; al terminar una respuesta pide cerrar con [capturar aprendizaje](./workflows/capture-learning.md) si la sesion uso la skill y hubo 8 o mas llamadas a herramientas.
 
 ## Formato de salida recomendado
 Usar esta estructura para respuestas de analisis:
