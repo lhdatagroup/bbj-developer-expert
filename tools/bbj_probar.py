@@ -14,7 +14,7 @@ Si el fragmento falla se muestra "ERROR=n en linea m".
 Hace, en una carpeta temporal y sin tocar nada mas:
   1. bbjcpl -N (solo sintaxis) e imprime lo que marque.
   2. bbj -q con limite de 60 segundos.
-Si BBjServices o la licencia no estan arriba, los levanta con bbj_local.py iniciar. Carpeta de BBj: variable BBJ_HOME o /Applications/bbx.
+Si BBjServices o la licencia no estan arriba, los levanta con bbj_local.py iniciar. Carpeta de BBj y nombres de programas: los de bbj_local.py (Mac, Linux o Windows; Windows sin probar).
 El resultado vale para la version local (por ejemplo 26.03), no prueba la del servidor (22.14).
 """
 import os
@@ -24,7 +24,8 @@ import subprocess
 import sys
 import tempfile
 
-BBJ = os.environ.get("BBJ_HOME", "/Applications/bbx")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from bbj_local import BBJ, programa  # noqa: E402  (carpeta de BBj y nombres de programas por sistema)
 
 
 def armar(lineas, salida):
@@ -53,9 +54,9 @@ def main():
     if len(sys.argv) != 2:
         sys.exit(__doc__)
     texto = sys.stdin.read() if sys.argv[1] == "-" else open(sys.argv[1], encoding="utf-8").read()
-    for prog in ("bbjcpl", "bbj"):
-        if not os.path.isfile(os.path.join(BBJ, "bin", prog)):
-            sys.exit(f"No encuentro {BBJ}/bin/{prog} (definir BBJ_HOME)")
+    bbjcpl, bbj = programa("bbjcpl"), programa("bbj")
+    if not bbjcpl or not bbj:
+        sys.exit(f"No encuentro bbjcpl/bbj en {BBJ}/bin (definir BBJ_HOME)")
     local = os.path.join(os.path.dirname(os.path.abspath(__file__)), "bbj_local.py")
     chk = subprocess.run([sys.executable, "-I", local, "estado"], capture_output=True, text=True)
     if chk.returncode:
@@ -73,12 +74,12 @@ def main():
         salida = os.path.join(tmp, "salida.txt")
         with open(prog, "w", encoding="ascii") as f:
             f.write(armar(texto.splitlines(), salida))
-        cpl = subprocess.run([os.path.join(BBJ, "bin", "bbjcpl"), "-N", prog],
+        cpl = subprocess.run([bbjcpl, "-N", prog],
                              capture_output=True, text=True, cwd=tmp)
         avisos = (cpl.stdout + cpl.stderr).strip()
         print("Compilador:", avisos.replace(prog, "prueba") if avisos else "sin observaciones")
         try:
-            run = subprocess.run([os.path.join(BBJ, "bin", "bbj"), "-q", prog],
+            run = subprocess.run([bbj, "-q", prog],
                                  capture_output=True, text=True, cwd=tmp, timeout=60)
         except subprocess.TimeoutExpired:
             sys.exit("Sin respuesta en 60 s (aviso de licencia abierto o el fragmento espera una entrada)")
