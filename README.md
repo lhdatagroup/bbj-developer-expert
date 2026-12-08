@@ -60,6 +60,8 @@ Primero se entiende y se propone; sin aprobacion explicita no se edita nada. Los
 | `tools/check_bbj_numbering.py <archivo.bbj> [...]` | Verifica numeracion ascendente, ASCII y destinos de salto. |
 | `tools/save_learning.py --title T --body-file F` | Crea la rama `aprendizaje/AAAA-MM-DD-slug` desde `origin/master`, hace commit solo de `knowledge/inbox/...md` y la sube. Rechaza patrones comunes de credenciales. `--no-push` deja solo el commit local. |
 | `tools/bbj_doc.py buscar <texto>` / `tools/bbj_doc.py pagina <ruta>` | Busca en el indice de la documentacion oficial BASIS y muestra una pagina como texto, con su URL. |
+| `tools/bbj_probar.py <fragmento.txt>` | Corre un trozo de codigo BBj en el BBj local (`/Applications/bbx` o `BBJ_HOME`): `bbjcpl -N` y `bbj -q` en una carpeta temporal; muestra lo escrito con `SALIDA!.write` o el `ERROR=n en linea m`. Si hace falta, levanta BBj y la licencia con `bbj_local.py`. |
+| `tools/bbj_local.py estado\|iniciar\|detener` | Revisa, levanta o baja el BBj local con la licencia del servidor: tunel SSH (alias `bbj-licencia` de `~/.ssh/config`, llave restringida, sin clave) y BBjServices. |
 | `tools/learning_hook.py` | Hook `Stop` de Claude Code. Si la sesion uso la skill y hubo varias llamadas a herramientas, pide cerrar con la captura de aprendizaje. |
 
 ## Ciclo de aprendizaje

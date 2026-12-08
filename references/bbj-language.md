@@ -122,12 +122,12 @@ Opciones de E/S (cualquier orden): `ERR=`, `END=`, `DOM=`, `KEY=`, `KNUM=`, `IND
 - En BBj, `CLOSE` (y todo lo que cierra canales: `END`, `START`, `RELEASE`) **confirma** las transacciones abiertas; `RELEASE` deshace las no confirmadas.
 
 ## 8. Strings, numeros y mascaras [doc]
-- Subcadena: `A$(inicio,largo)`; fuera de rango da error 47. Cortar una expresion entre parentesis con subcadena dentro de `STR`/`PRINT` dio error 20 en [prod]: usar variable intermedia.
+- Subcadena: `A$(inicio,largo)`; fuera de rango da error 47; largo 0 es valido (`A$(1,0)` = ""). Cortar una expresion entre parentesis (`(A$+FILL(6))(1,6)`, incluso `(A$)(1,1)`) da error 20 ([prod] y 26.03 local, ya al compilar): usar variable intermedia. El resultado de una funcion si se corta: `FID(0)(1,1)` funciona (26.03 local).
 - `STR(n:mascara)` numerica: `0` siempre digito, `#` digito sin ceros a la izquierda, `,` `.` `-` `+` `$` `(` `)` `CR` `DR`, `*` inicial = relleno con asteriscos. El resultado mide **exactamente lo que la mascara**. Redondea a los decimales de la mascara.
 - **Error 43** (Format Mask Error): mascara vacia, numero que no cabe en la mascara (salvo con `SETOPTS` byte 2 `$08$`, activo en los programas graficos del usuario: ahi el numero sale sin formato), o en mascara de string (`X`, `0`, `a`, `A`, `z`, `Z`) texto **mas largo** que la mascara o caracter que no corresponde (letra en posicion `0`). Explica el error 43 visto con mascara de `X` fijas ([prod]): completar y cortar el texto al largo de la mascara antes del `STR`.
 - `NUM(s$)` solo acepta `.` como separador decimal; `"100A"` da error 26. Usar `NUM(s$,ERR=lin)` al convertir texto digitado.
 - `CVS(s$,n)` suma de opciones, aplicadas en orden ascendente: 1 quita espacios a la izquierda, 2 a la derecha, 4 mayusculas, 8 minusculas, 16 no imprimibles a espacio, 32 espacios multiples a uno, 128 todos los espacios. `CVS(X$,3)` = trim. Desde BBj 19 acepta un tercer parametro con el caracter a quitar: `CVS(X$,2,$00$)` quita nulos al final.
-- `POS("x"=A$)` posicion o 0; `POS("x"=A$,1,0)` cuenta ocurrencias; `POS(" "<>A$,-1)` ultimo caracter no espacio (trim derecho clasico: `A$=A$(1,POS(" "<>A$,-1))`, ojo: con `A$` todo espacios da 0 y error 47).
+- `POS("x"=A$)` posicion o 0; `POS("x"=A$,1,0)` cuenta ocurrencias; `POS(" "<>A$,-1)` ultimo caracter no espacio (trim derecho clasico: `A$=A$(1,POS(" "<>A$,-1))`, con `A$` todo espacios `POS` da 0 y el resultado es "" sin error: probado en 26.03 local; la nota anterior de error 47 no se confirmo).
 - `FILL(n,"ab")` repite el string completo; `DIM A$(n,"x")` usa solo el primer caracter.
 - `\` no se interpreta dentro de literales; `CHR(10)`, `CHR(34)`, `$0A$` ([prod]).
 - Plantillas: `DIM R$:"NOMBRE:C(30),EDAD:N(3)"` y acceso `R.NOMBRE$`, `R.EDAD`. Tipos `C` texto, `N` numero en texto, `I`/`U` binarios, `B`/`D`/`F` flotantes de 8 bytes; `C(10*)` campo variable terminado en `$0A$`. Plantilla mal formada: error 20.
@@ -198,7 +198,7 @@ Opciones de E/S (cualquier orden): `ERR=`, `END=`, `DOM=`, `KEY=`, `KNUM=`, `IND
 - `EXECUTE` es para utilitarios, no para aplicaciones (en un programa publico sin numero de linea da error 38).
 
 ## 14. Herramientas de verificacion de BASIS [doc]
-- `bbjcpl -N archivo` compila **solo sintaxis** (no ejecuta); `bbjcpl -t` agrega chequeo de tipos (detecta clases Java inexistentes, `A.toString()` sobre numerico). BASIS valida asi los ejemplos de las Notes for Agents. Si el usuario tiene `bbjcpl` en el servidor, es una forma de revisar un programa editado antes de probarlo *(no verificado en el entorno del usuario; preguntar antes de proponerlo)*.
+- `bbjcpl -N archivo` compila **solo sintaxis** (no ejecuta); `bbjcpl -t` agrega chequeo de tipos (detecta clases Java inexistentes, `A.toString()` sobre numerico). BASIS valida asi los ejemplos de las Notes for Agents. El usuario tiene `bbjcpl` 26.03 en su Mac (`/Applications/bbx/bin`): se usa en [verificar numeracion y copias](../workflows/verify-numbering-and-copies.md). `-N` marca lineas fuera de orden o repetidas pero no saltos a lineas inexistentes. En el servidor no esta confirmado.
 - Estilo recomendado por BASIS para codigo **nuevo**: objetos BBjAPI + `setCallback` + `PROCESS_EVENTS`, sin numeros de linea, con etiquetas. Es recomendacion, no obligacion: en los programas del usuario mandan sus convenciones (numeracion escrita, ver [convenciones](./coding-conventions.md)).
 
 ---

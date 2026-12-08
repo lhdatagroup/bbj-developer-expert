@@ -32,3 +32,4 @@ Bitacora del conocimiento BBj: que regla o dato cambio, por que y con que eviden
 
 ## Regla
 No reemplazar conocimiento previo sin registrar motivo y evidencia.
+| 2026-12-08 | references/bbj-language.md, unresolved-questions.md, knowledge/verified-capabilities.md, workflows/verify-numbering-and-copies.md | Resultados de pruebas en BBj 26.03 local: trim con POS sin error 47 (nota corregida), subcadena de expresion da error 20 tambien en `(A$)(1,1)`, `FID(0)(1,1)` funciona, `*NEXT`/`*PROCEED`, lineas fuera de orden = error 20, variable sin asignar = 0; bbjcpl disponible en el Mac | BBj instalado y licenciado en el Mac del usuario | Fragmentos corridos con bbj -q y tools/bbj_probar.py (marcados "26.03 local", no prueban 22.14) | si |

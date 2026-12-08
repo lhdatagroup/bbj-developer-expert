@@ -58,3 +58,7 @@ Cada una se comprobo con el programa corriendo en el servidor del usuario. Su ex
 ## Politica
 - No promover una hipotesis a capacidad verificada sin fuente confiable.
 - Distinguir claramente evidencia de codigo vs documentacion oficial.
+| `ERR=*NEXT` salta al resto de la **linea siguiente**; `ERR=*PROCEED` sigue en la **misma linea** | 26.03 | probada en BBj local | `tools/bbj_probar.py` (2026-12-08) | Coincide con la doc; falta confirmar en 22.14 |
+| `FID(0)(1,1)`: cortar el resultado de una funcion | 26.03 | probada en BBj local | `tools/bbj_probar.py` (2026-12-08) | Cortar una expresion entre parentesis no: ver bbj-language.md seccion 8 |
+| Lineas fuera de orden o con numero repetido dan **error 20** al llegar a ellas (y `bbjcpl -N` las marca) | 26.03 | probada en BBj local | `tools/bbj_probar.py` (2026-12-08); ADQ140 2890 y 33665-33675 marcadas por `bbjcpl` | Refuerza la regla de numeracion ascendente |
+| `FOR I=1 TO 0` corre una vez; `SWITCH` con texto; `A$(3,-1)` = resto del texto; variable numerica sin asignar vale 0 | 26.03 | probada en BBj local | `tools/bbj_probar.py` (2026-12-08) | El FOR ya estaba probado en [prod] |

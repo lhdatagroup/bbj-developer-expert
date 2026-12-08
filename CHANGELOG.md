@@ -2,6 +2,15 @@
 
 Que cambio en la skill, por version (archivos, estructura, herramientas). El conocimiento BBj que cambia y su evidencia se registra ademas en `knowledge/knowledge-change-log.md`.
 
+## [0.8.0] - 2026-12-08
+### Added
+- `tools/bbj_probar.py`: corre un trozo de codigo BBj en el BBj local (`bbjcpl -N` y `bbj -q` en una carpeta temporal) y muestra el resultado o el `ERROR=n en linea m`; si hace falta levanta BBj y la licencia.
+- `tools/bbj_local.py estado|iniciar|detener`: tunel SSH a la licencia del servidor (alias `bbj-licencia`, llave restringida, sin clave guardada) y BBjServices.
+### Changed
+- `workflows/verify-numbering-and-copies.md`: paso con `bbjcpl -N` cuando existe el BBj local, y seccion "BBj local en el Mac del usuario".
+- `SKILL.md`: herramienta nueva en la lista.
+- Resultados de las pruebas en 26.03 local registrados en `bbj-language.md`, `unresolved-questions.md` y `verified-capabilities.md` (detalle en `knowledge/knowledge-change-log.md`).
+
 ## [0.7.2] - 2026-12-08
 ### Changed
 - `SKILL.md`: reglas duras agrupadas en bloques (Evidencia, Alcance del cambio, Numeracion de lineas, Git, Idioma) con una linea de motivo cada uno, sin cambiar ninguna regla; las dos reglas de git quedan en una. Herramientas separadas de la configuracion (`learning_hook.py` es un hook, no lo ejecuta Claude).

@@ -142,6 +142,8 @@ Seguir [convertir de metacaracter a grafico](./workflows/convert-metacaracter-to
 ## Herramientas (las ejecuta Claude)
 - `tools/bbj_doc.py buscar <texto>` / `tools/bbj_doc.py pagina <ruta>`: busca en el indice de la documentacion oficial BASIS y muestra una pagina como texto. Usarla antes de proponer algo que no esta en los programas del usuario ni en las referencias.
 - `tools/check_bbj_numbering.py <archivo.bbj>`: verifica numeracion ascendente, ASCII y destinos de salto (`GOTO`, `GOSUB`, `EXITTO`, `SETERR`, `SETESC`, `DOM=`, `ERR=`, `END=`, todos los destinos de `ON ... GOTO/GOSUB` y listas de `INPUT`), sin contar comentarios ni textos. Usarla despues de cada edicion; lo que no revisa esta en "Limites" de [verificar numeracion y copias](./workflows/verify-numbering-and-copies.md).
+- `tools/bbj_probar.py <fragmento.txt>` (o `-` con el fragmento por entrada estandar): corre un trozo de codigo BBj en el BBj local (`/Applications/bbx`, version 26.03) y muestra lo que escribio con `SALIDA!.write(...)` o el `ERROR=n en linea m`. Usarla para resolver una duda de lenguaje antes de proponerla; si BBjServices o la licencia no estan arriba los levanta con `tools/bbj_local.py iniciar` (ver [verificar numeracion y copias](./workflows/verify-numbering-and-copies.md)). Su resultado es "probado en 26.03 local", no prueba el servidor 22.14.
+- `tools/bbj_local.py estado|iniciar|detener`: revisa, levanta o baja el BBj local con la licencia del servidor (tunel SSH con llave restringida, sin clave).
 - `tools/save_learning.py --title T --body-file F`: sube una nota de aprendizaje a una rama de revision. Ver [capturar aprendizaje](./workflows/capture-learning.md).
 
 ## Configuracion (no la ejecuta Claude)
