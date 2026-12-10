@@ -25,6 +25,7 @@ Como funciona: el BBj local no tiene licencia propia; pide la del servidor de li
 3. **Traer el certificado** (lo hace el usuario, con su usuario del servidor): el `scp` que mostro el paso 1. Debe ser el `certificate.bls` que usa BBj en el servidor (`<BBjHome>/cfg/certificate.bls`; el `BBjHome` se ve con `ps -ef | grep -o 'basis.BBjHome=[^ ]*'`). Una copia guardada en otra carpeta puede ser de otra licencia.
 4. **Levantar y comprobar**: `python tools/bbj_local.py iniciar`. Debe terminar con "Licencia: conectada".
 5. **Probar**: `python tools/bbj_probar.py -` con `SALIDA!.write("ok"+$0A$)`.
+6. **Opcional, solo Mac: tunel automatico** (con el "si" del usuario): `python tools/bbj_local.py autotunel activar`. Crea el agente de launchd `local.bbj-licencia` (`~/Library/LaunchAgents/local.bbj-licencia.plist`) que abre el tunel al iniciar sesion y lo reabre unos 20 s despues de un corte (reposo, cambio de red); BBjServices recupera la licencia solo. Contra: ocupa un usuario de la licencia todo el tiempo que el equipo este prendido. Se quita con `autotunel desactivar`. Errores del agente en `~/Library/Logs/bbj-licencia.log`. En Windows lo equivalente seria una tarea programada (pendiente).
 
 ## Si algo falla (ver `log/Debug.log.*` de BBj)
 | Mensaje | Causa | Que hacer |
@@ -32,7 +33,7 @@ Como funciona: el BBj local no tiene licencia propia; pide la del servidor de li
 | `Permission denied (publickey...)` al abrir el tunel | La llave no esta autorizada en el servidor | Repetir el paso 2 |
 | `E1006 ... certificate.bls` | Falta el certificado | Paso 3 |
 | `Serial Number (A) does not match server Serial Number (B)` | Certificado de otra licencia | Traer el de `<BBjHome>/cfg` del servidor (paso 3) |
-| `E1013 ... Connection refused ... 27100` | Tunel cerrado | `bbj_local.py iniciar` |
+| `E1013 ... Connection refused ... 27100`, o aviso `E1001 No hay conexion para licencia` | Tunel cerrado (reposo, cambio de red) | `bbj_local.py iniciar`; en Mac, para que no se repita, `autotunel activar` |
 | Ventana "Error de licencia o de registro" que pide escribir un texto | BBjServices arranco sin licencia | No escribir el texto: cerrarla, `bbj_local.py estado`, corregir y reiniciar con `detener` + `iniciar` |
 | Ventana "Stop BBj Services" pidiendo servidor y clave (Mac) | Se uso `bin/stopbbjservices` | Cancelar; usar `bbj_local.py detener` |
 

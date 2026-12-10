@@ -20,7 +20,7 @@ Revisa `GOTO`, `GOSUB`, `EXITTO`, `SETERR`, `SETESC`, `DOM=`, `ERR=`, `END=`, to
 ## BBj local en el Mac del usuario
 Para configurarlo en otro equipo ver [configurar BBj local](./setup-local-bbj.md).
 BBj 26.03 en `/Applications/bbx`, con licencia pedida al servidor de licencias de la empresa por un tunel SSH (puerto local 27100 -> 27000 del servidor; `cfg/blsclient.conf` apunta a `localhost:27100` y `cfg/certificate.bls` es el de produccion).
-- `tools/bbj_local.py estado` muestra tunel, BBjServices y licencia; `iniciar` los levanta y espera la licencia; `detener` los baja. `bbj_probar.py` llama a `iniciar` solo.
+- `tools/bbj_local.py estado` muestra tunel, BBjServices y licencia; `iniciar` los levanta y espera la licencia; `detener` los baja. `bbj_probar.py` llama a `iniciar` solo. En el Mac del usuario el tunel lo mantiene abierto el agente `local.bbj-licencia` (`bbj_local.py autotunel`).
 - El tunel usa el alias `bbj-licencia` de `~/.ssh/config` y la llave `~/.ssh/bbj_licencia`, restringida en el servidor a reenviar `localhost:27000`. No hay clave guardada ni pedida (`BatchMode`): si la llave falta, falla y se informa al usuario. Nunca pedir ni guardar la clave de root.
 - Si aparece el aviso de licencia, no escribir el texto que pide: correr `bbj_local.py estado` y avisar al usuario.
 - Reiniciar BBjServices con `bbj_local.py detener` + `iniciar`; no usar `bin/stopbbjservices` (abre una ventana que pide servidor y clave). Sirve para `bbjcpl -N` y para probar fragmentos con `tools/bbj_probar.py`. No correr alli programas de negocio: dependen de archivos y configuracion del servidor. Lo probado alli se marca "probado en 26.03 local" y no reemplaza la prueba en el servidor.

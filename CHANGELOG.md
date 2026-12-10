@@ -2,6 +2,12 @@
 
 Que cambio en la skill, por version (archivos, estructura, herramientas). El conocimiento BBj que cambia y su evidencia se registra ademas en `knowledge/knowledge-change-log.md`.
 
+## [0.8.2] - 2026-12-09
+### Added
+- `tools/bbj_local.py autotunel activar|desactivar` (solo Mac): agente de launchd `local.bbj-licencia` que mantiene el tunel de licencia y lo reabre si se corta. Probado: tras cortar el tunel volvio en unos 20 s y BBjServices recupero la licencia solo.
+### Changed
+- `workflows/setup-local-bbj.md`: paso opcional del tunel automatico y el aviso `E1001` en la tabla de fallas. `iniciar` espera al agente si esta activo y `estado` lo muestra.
+
 ## [0.8.1] - 2026-12-08
 ### Added
 - `workflows/setup-local-bbj.md`: configurar BBj local con la licencia del servidor en otro equipo (pasos de cada persona y del administrador, tabla de fallas, como quitar el acceso).
