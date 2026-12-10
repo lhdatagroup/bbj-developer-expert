@@ -3,6 +3,7 @@
 Uso:
   python bbj_local.py configurar --servidor IP --puerto-ssh N [--usuario U] [--cert-servidor RUTA]
   python bbj_local.py estado | iniciar | detener
+  python bbj_local.py autotunel activar | desactivar     (solo Mac)
 
   configurar  Prepara este equipo una sola vez (no toca el servidor):
               respalda cfg/blsclient.conf y lo apunta a localhost:27100, crea la llave propia
@@ -12,7 +13,9 @@ Uso:
   estado      Muestra tunel (puerto 27100), BBjServices (puerto 2008) y licencia (log/Debug.log.*).
   iniciar     Abre el tunel si no esta, arranca BBjServices si no responde y espera hasta
               4 minutos a que la licencia quede conectada.
-  detener     Cierra BBjServices y el tunel abierto por esta herramienta.
+  detener     Cierra BBjServices y el tunel abierto por esta herramienta (no el del agente).
+  autotunel   Agente de launchd que mantiene el tunel abierto: lo abre al iniciar sesion y lo
+              reabre 10 s despues si se corta. Mientras este activo ocupa un usuario de la licencia.
 
 El tunel usa una llave restringida en el servidor (solo reenvia localhost:27000) y BatchMode:
 nunca pide ni guarda una clave. La IP del servidor no se guarda en la skill, solo en ~/.ssh/config.
@@ -38,6 +41,8 @@ CLASE = "com.basis.startup.BBjServices"
 SSH_DIR = os.path.join(os.path.expanduser("~"), ".ssh")
 LLAVE = os.path.join(SSH_DIR, "bbj_licencia")
 PID_TUNEL = os.path.join(tempfile.gettempdir(), "bbj_licencia_tunel.pid")
+AGENTE = "local.bbj-licencia"
+PLIST = os.path.join(os.path.expanduser("~"), "Library", "LaunchAgents", AGENTE + ".plist")
 RESTRICCION = 'restrict,port-forwarding,permitopen="localhost:27000",command="/bin/false"'
 
 
@@ -109,7 +114,7 @@ def estado():
     t, b = abierto(PUERTO_TUNEL), abierto(PUERTO_BBJ)
     lic = licencia()
     print(f"Sistema: {'Windows' if WIN else 'Mac' if MAC else 'Linux'}, BBj en {BBJ}")
-    print(f"Tunel {PUERTO_TUNEL}: {'arriba' if t else 'abajo'}")
+    print(f"Tunel {PUERTO_TUNEL}: {'arriba' if t else 'abajo'}" + (" (agente automatico activo)" if agente_activo() else ""))
     print(f"BBjServices: {'arriba' if b else ('arrancando' if procesos(CLASE) else 'abajo')}")
     print(f"Licencia: {lic}")
     return t and b and lic.startswith("conectada")
@@ -157,7 +162,67 @@ def arrancar_bbjservices():
                              stderr=subprocess.DEVNULL, start_new_session=True)
 
 
+def agente_activo():
+    if not MAC:
+        return False
+    return subprocess.run(["launchctl", "print", f"gui/{os.getuid()}/{AGENTE}"],
+                          capture_output=True).returncode == 0
+
+
+def autotunel(accion):
+    if not MAC:
+        print("autotunel solo esta hecho para Mac (en Windows seria una tarea programada; pendiente)")
+        return False
+    dominio = f"gui/{os.getuid()}"
+    if accion == "desactivar":
+        subprocess.run(["launchctl", "bootout", f"{dominio}/{AGENTE}"], capture_output=True)
+        if os.path.isfile(PLIST):
+            os.remove(PLIST)
+        print("Agente desactivado (el tunel se cierra; se abre con `iniciar` cuando haga falta)")
+        return True
+    if accion != "activar":
+        sys.exit("Uso: bbj_local.py autotunel activar | desactivar")
+    ssh = subprocess.run(["which", "ssh"], capture_output=True, text=True).stdout.strip() or "/usr/bin/ssh"
+    log = os.path.join(os.path.expanduser("~"), "Library", "Logs", "bbj-licencia.log")
+    os.makedirs(os.path.dirname(PLIST), exist_ok=True)
+    with open(PLIST, "w", encoding="utf-8") as f:
+        f.write(f"""<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>{AGENTE}</string>
+  <key>ProgramArguments</key>
+  <array><string>{ssh}</string><string>-N</string><string>{ALIAS}</string></array>
+  <key>RunAtLoad</key><true/>
+  <key>KeepAlive</key><true/>
+  <key>ThrottleInterval</key><integer>10</integer>
+  <key>StandardErrorPath</key><string>{log}</string>
+</dict>
+</plist>
+""")
+    # cerrar un tunel abierto por `iniciar` para que el agente tome el puerto
+    for p in procesos(f"ssh -f -N {ALIAS}"):
+        matar(p)
+    subprocess.run(["launchctl", "bootout", f"{dominio}/{AGENTE}"], capture_output=True)
+    r = subprocess.run(["launchctl", "bootstrap", dominio, PLIST], capture_output=True, text=True)
+    if r.returncode:
+        print("launchctl fallo:", r.stderr.strip()[:200])
+        return False
+    for _ in range(20):
+        if abierto(PUERTO_TUNEL):
+            break
+        time.sleep(1)
+    print(f"Agente {AGENTE} activo; registro de errores en {log}")
+    return estado() or abierto(PUERTO_TUNEL)
+
+
 def iniciar():
+    if not abierto(PUERTO_TUNEL) and agente_activo():
+        print("Esperando al agente del tunel...")
+        for _ in range(20):
+            if abierto(PUERTO_TUNEL):
+                break
+            time.sleep(1)
     if not abierto(PUERTO_TUNEL):
         print("Abriendo tunel...")
         ok, err = abrir_tunel()
@@ -282,6 +347,8 @@ def main():
         sys.exit(0 if estado() else 1)
     if accion == "iniciar":
         sys.exit(0 if iniciar() else 1)
+    if len(sys.argv) == 3 and sys.argv[1] == "autotunel":
+        sys.exit(0 if autotunel(sys.argv[2]) else 1)
     if accion == "detener":
         detener()
         return
