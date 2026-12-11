@@ -12,3 +12,7 @@ Thumbs.db
 
 # Config local de Claude Code (puede contener tokens)
 .claude/
+
+# Python
+__pycache__/
+*.pyc
