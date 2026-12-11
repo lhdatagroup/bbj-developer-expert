@@ -140,7 +140,15 @@ def abrir_tunel():
 
 def arrancar_bbjservices():
     if MAC:
-        subprocess.run(["open", os.path.join(BBJ, "BBjServices.app")])
+        # Directo con bin/bbjservices y no con BBjServices.app: la app es un lanzador
+        # generico sin firma (el mismo binario en todas las apps de bbx) y macOS no le
+        # guarda el permiso de la carpeta Documentos; pregunta cada vez que se abre algo.
+        exe = os.path.join(BBJ, "bin", "bbjservices")
+        if os.path.exists(exe):
+            subprocess.Popen([exe], stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+                             stderr=subprocess.DEVNULL, start_new_session=True)
+        else:
+            subprocess.run(["open", os.path.join(BBJ, "BBjServices.app")])
     elif WIN:
         q = subprocess.run(["sc", "query", "BBjServices"], capture_output=True, text=True)
         if q.returncode == 0:
