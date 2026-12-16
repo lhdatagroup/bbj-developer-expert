@@ -46,8 +46,8 @@ Primero se entiende y se propone; sin aprobacion explicita no se edita nada. Los
 | Ruta | Contenido |
 |---|---|
 | [`SKILL.md`](SKILL.md) | Reglas, flujo, que abrir segun la situacion y lista completa de referencias |
-| [`workflows/`](workflows) | Pasos operativos por etapa (analizar, proponer, implementar, revisar, convertir, verificar numeracion, configurar BBj local, capturar aprendizaje) |
-| [`references/`](references) | Lenguaje BBj, errores, documentacion oficial, convenciones, estructura de programas, interfaz, archivos, trampas, lecciones de mantenimiento e integraciones con el ERP |
+| [`workflows/`](workflows) | Pasos operativos por etapa (analizar, proponer, implementar, revisar, convertir, verificar numeracion, configurar BBj local, pasar un sistema o un programa a DWC, capturar aprendizaje) |
+| [`references/`](references) | Lenguaje BBj, errores, documentacion oficial, convenciones, estructura de programas, interfaz, version web DWC, archivos, trampas, lecciones de mantenimiento e integraciones con el ERP |
 | [`knowledge/`](knowledge) | Catalogo de programas, patrones descubiertos, convenciones confirmadas, capacidades verificadas en el servidor y bitacora de conocimiento |
 | [`knowledge/inbox/`](knowledge/inbox) | Notas de aprendizaje pendientes de revision |
 | [`tools/`](tools) | Herramientas de apoyo (abajo) |

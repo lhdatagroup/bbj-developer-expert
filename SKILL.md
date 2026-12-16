@@ -1,6 +1,6 @@
 ---
 name: bbj-developer-expert
-description: 'Analiza, corrige y modifica programas BASIS BBj / Business BASIC (.bbj, .arc, BBx, PRO/5) en modo REVIEW FIRST: propone antes de editar. Usar siempre que el usuario mencione un programa BBj, una pantalla .arc, un ERROR=N de BBj, numeracion de lineas, GOTO/GOSUB, archivos MKEYED/keyed, ayudas GZOOM, conversion de metacaracter a grafico o la integracion de ventas o compras con el ERP externo, aunque no diga "BBj".'
+description: 'Analiza, corrige y modifica programas BASIS BBj / Business BASIC (.bbj, .arc, BBx, PRO/5) en modo REVIEW FIRST: propone antes de editar. Usar siempre que el usuario mencione un programa BBj, una pantalla .arc, un ERROR=N de BBj, numeracion de lineas, GOTO/GOSUB, archivos MKEYED/keyed, ayudas GZOOM, conversion de metacaracter a grafico, pasar un sistema o programa a DWC (version web: portada, login, menu, programas internos, 'igual que Bellavista') o la integracion de ventas o compras con el ERP externo, aunque no diga "BBj".'
 argument-hint: 'Describe requerimiento BBj, archivos disponibles y si autorizas solo analisis o implementacion'
 ---
 
@@ -24,6 +24,8 @@ Usar esta skill cuando se necesite:
 - Explicar funcionamiento de rutinas BBj existentes.
 - Implementar cambios solo despues de autorizacion explicita del usuario.
 - **Convertir un programa de metacaracteres a grafico** (ventanas, botones, `.arc`) conservando la logica de negocio: ver [convertir de metacaracter a grafico](./workflows/convert-metacaracter-to-graphic.md).
+
+- **Pasar un sistema o un programa BBj a la web con DWC** (portada, login, menu y programas internos, con el mismo patron grafico en todos los sistemas): ver [sistema nuevo a DWC](./workflows/dwc-sistema-nuevo.md) y [programa interno a DWC](./workflows/dwc-programa-interno.md).
 
 ## Modo obligatorio: REVIEW FIRST
 No modificar archivos sin aprobacion explicita. Que cuenta como aprobacion:
@@ -102,6 +104,13 @@ Cuando el requerimiento sea agregar/modificar un campo con boton de ayuda:
 ### Si el requerimiento es pasar un programa de metacaracter a grafico
 Seguir [convertir de metacaracter a grafico](./workflows/convert-metacaracter-to-graphic.md) (clasifica el tipo de pantalla y fija las reglas) y, para mantenedores simples, la receta [metacaracter a grafico: mantenedor simple](./references/metacaracter-to-graphic-simple.md); para ingresadores con encabezado y grilla, [ingresador con grilla](./references/metacaracter-to-graphic-grid.md) (sin verificar en servidor). El usuario entrega el programa en `metacaracter/pgms/`; se edita solo la copia en `pgms/` y se crea el `.arc` en `brc/esp/`, tomando como patron visual el programa grafico de referencia que el usuario indique. **No usar `BBTranslator`/`getTranslation`** (deprecado, no funciona en ningun sistema BBj de la empresa).
 
+### Si el requerimiento es la version web (DWC)
+Se activa con frases como "pasalo a dwc", "pasalo a la web", "igual que Bellavista", "pasa el MAE103 a dwc", "pasa el menu a dwc", "ponle el reporte nuevo".
+1. Leer siempre primero [patron DWC](./references/dwc-patron.md): tiene las decisiones que el usuario ya tomo y no se vuelven a preguntar.
+2. Sistema nuevo, portada, login o menu: seguir [sistema nuevo a DWC](./workflows/dwc-sistema-nuevo.md). Un programa interno: seguir [programa interno a DWC](./workflows/dwc-programa-interno.md).
+3. Antes de editar y ante cualquier falla en el navegador: [trampas DWC](./references/dwc-trampas.md).
+4. El codigo modelo es la carpeta `dwc/` de `lhdatagroup/bellavista_github`. Todo se probo en 26.03 local; en 22.14 no.
+
 ## Base de conocimiento interna
 - Inventario de fuentes: [catalogo de programas](./knowledge/source-program-catalog.md)
 - Indice de patrones: [patrones descubiertos](./knowledge/discovered-patterns.md)
@@ -117,6 +126,8 @@ Seguir [convertir de metacaracter a grafico](./workflows/convert-metacaracter-to
 | Editar lineas numeradas, copiar o reutilizar un programa | [lecciones de mantenimiento](./references/maintenance-lessons.md) | [verificar numeracion y copias](./workflows/verify-numbering-and-copies.md) |
 | Pantalla grafica o `.arc` | [patrones de interfaz](./references/ui-patterns.md) | [estructura de programas](./references/program-structure.md) seccion 1 |
 | Metacaracter a grafico | [workflow de conversion](./workflows/convert-metacaracter-to-graphic.md) | [mantenedor simple](./references/metacaracter-to-graphic-simple.md) o [ingresador con grilla](./references/metacaracter-to-graphic-grid.md) |
+| Sistema nuevo a la web, portada, login o menu | [sistema nuevo a DWC](./workflows/dwc-sistema-nuevo.md) | [patron DWC](./references/dwc-patron.md), [trampas DWC](./references/dwc-trampas.md) |
+| Programa interno a la web | [programa interno a DWC](./workflows/dwc-programa-interno.md) | [patron DWC](./references/dwc-patron.md), [trampas DWC](./references/dwc-trampas.md) |
 | Archivos keyed / MKEYED | [lenguaje BBj](./references/bbj-language.md) seccion 7 | [archivos y datos](./references/file-io-patterns.md) |
 | Integracion con el ERP externo | [ventas](./references/sales-integration-defontana.md) o [compras](./references/purchases-integration-defontana.md) | [trampas frecuentes](./references/bbj-pitfalls.md) (HTTP) |
 | Algo que no esta en los programas ni en las referencias | `tools/bbj_doc.py` y [documentacion oficial](./references/bbj-official-docs.md) | [compatibilidad por version](./references/version-compatibility.md) contra BBj 22.14 |
@@ -134,6 +145,8 @@ Seguir [convertir de metacaracter a grafico](./workflows/convert-metacaracter-to
 - [Patrones de interfaz .arc](./references/ui-patterns.md)
 - [Metacaracter a grafico: mantenedor simple](./references/metacaracter-to-graphic-simple.md)
 - [Metacaracter a grafico: ingresador con grilla (tipo 2)](./references/metacaracter-to-graphic-grid.md): Enter y teclas de la grilla en edicion, ayudas desde una celda, dos grillas en un `.arc`
+- [Patron DWC](./references/dwc-patron.md): decisiones fijas de la version web, piezas `DWC_*`, roles de pantalla y formatos
+- [Trampas DWC](./references/dwc-trampas.md): sintoma, causa y arreglo de lo que falla en la web
 - [Compatibilidad por version](./references/version-compatibility.md)
 - [Preguntas pendientes](./references/unresolved-questions.md)
 - [Trampas frecuentes de BBj](./references/bbj-pitfalls.md): sintaxis, tipos, E/S, HTTP

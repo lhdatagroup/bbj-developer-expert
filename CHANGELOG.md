@@ -2,6 +2,12 @@
 
 Que cambio en la skill, por version (archivos, estructura, herramientas). El conocimiento BBj que cambia y su evidencia se registra ademas en `knowledge/knowledge-change-log.md`.
 
+## [0.10.0] - 2026-12-16
+### Added
+- Version web (DWC): `workflows/dwc-sistema-nuevo.md` (portada, login, menu y estructura), `workflows/dwc-programa-interno.md`, `references/dwc-patron.md` y `references/dwc-trampas.md`. Desde Bellavista (`bellavista_github`, carpeta `dwc/`), probado en BBj 26.03 local; sin probar en 22.14.
+### Changed
+- `SKILL.md`: se activa con pedidos de DWC / version web y enruta a esos archivos.
+
 ## [0.9.0] - 2026-12-16
 ### Added
 - `references/metacaracter-to-graphic-grid.md`: receta del tipo 2 (ingresador con encabezado y grilla), desde ARE210 y EXI210. Sin verificar en servidor.
