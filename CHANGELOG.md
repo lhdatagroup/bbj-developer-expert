@@ -2,6 +2,15 @@
 
 Que cambio en la skill, por version (archivos, estructura, herramientas). El conocimiento BBj que cambia y su evidencia se registra ademas en `knowledge/knowledge-change-log.md`.
 
+## [0.9.0] - 2026-12-16
+### Added
+- `references/metacaracter-to-graphic-grid.md`: receta del tipo 2 (ingresador con encabezado y grilla), desde ARE210 y EXI210. Sin verificar en servidor.
+### Changed
+- Integradas las 6 notas del buzon (2026-12-09/10) en `ui-patterns.md`, `bbj-pitfalls.md`, `bbj-language.md`, `bbj-error-codes.md`, `maintenance-lessons.md` y `verified-capabilities.md`; borradas de `knowledge/inbox/`. Detalle en `knowledge/knowledge-change-log.md`.
+- `workflows/convert-metacaracter-to-graphic.md`, `SKILL.md`, `README.md`: el tipo 2 pasa de pendiente a documentado.
+### Fixed
+- `knowledge/verified-capabilities.md`: 4 filas del 2026-12-08 que habian quedado fuera de la tabla (debajo de "Politica") vuelven al registro.
+
 ## [0.8.2] - 2026-12-09
 ### Added
 - `tools/bbj_local.py autotunel activar|desactivar` (solo Mac): agente de launchd `local.bbj-licencia` que mantiene el tunel de licencia y lo reabre si se corta. Probado: tras cortar el tunel volvio en unos 20 s y BBjServices recupero la licencia solo.

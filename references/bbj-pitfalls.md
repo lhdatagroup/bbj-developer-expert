@@ -22,6 +22,7 @@ Las lecciones de trabajo (editar lineas numeradas, copias y variantes, pruebas, 
 - `CALL` pasa variables por referencia: lo que el llamado modifica se ve en el llamador.
 - `ENTER` sin `ERR=*next` en un programa que se llama varias veces: lanza **error 36 ("ENTER already executed in this program")** y deja el programa detenido en consola. Confirmado en `publicos/linux_windows.bbj` (linea 3): se resolvio con `enter origen$,destino$,salida_ok,err=*next`. Usar siempre `ERR=*next` en el `ENTER` de programas reutilizables (como ya hacen `integracion.bbj`, `DAIRE_ERP.bbj`).
 - Un literal en un parametro de `CALL` (p. ej. `...,destino$,0`) no recibe de vuelta lo que el llamado asigna; para leer un resultado hay que pasar una variable.
+- **Nombres que empiezan con `FN`:** una variable como `fNorm!` no compila (error 20) porque BBj la toma como funcion de usuario `DEF FN` (26.03 local; `bbjcpl -N` la marca). Elegir otro prefijo.
 
 ## INPUT
 - La lista de un `INPUT` no acepta expresiones: `INPUT (0)...,""+X$(A,B),*` da **ERROR=20 (Syntax error)** (confirmado en `PRO240 9635`, 2026-11-13). Para mostrar texto variable, usar `PRINT` y luego `INPUT (0,...)@(col,fila),*`. Un substring suelto (`X$(A,B)`) si compila en `INPUT`, pero se interpreta como destino de lo tecleado, no como texto a mostrar *(sospecha, no confirmada)*.
@@ -30,6 +31,8 @@ Las lecciones de trabajo (editar lineas numeradas, copias y variantes, pruebas, 
 - `READ (ch,KNUM=0,KEY=k$,DOM=lbl)` sin lista de variables **consume** el registro si la clave existe exacta; si no existe, `DOM` posiciona en la siguiente clave mayor. Es el patron usado para recorrer detalle (`CLAVE$+STR(I:"000")`).
 - Toda ruta de error que salga con `GOTO` debe cerrar los canales abiertos con `UNT`. En `integracion.bbj` los `CLOSE` (0130) solo corren en el camino feliz.
 - Registros numericos se leen en variable string y viceversa; el orden de campos manda. Verificar siempre contra el `WRITE` correspondiente (en PRO240: `WRITE (VTAEFAC)` 1410, `WRITE (VTAGFAC)` 1520).
+- **`MKEYED` con el largo de clave como numero** (`MKEYED f$,13,0,300`) crea un archivo en el que todo `WRITE` da **ERROR=2**; con la clave como segmento (`MKEYED f$,[1:1:13],0,300`) graba bien (26.03 local, EXI210 y ARE210 40020; sin verificar en 22.14). Crear siempre con segmento.
+- **`FOR` con rango vacio corre una vez** (ver [lenguaje BBj](./bbj-language.md) seccion 2): todo `FOR I=1 TO N` en que `N` puede ser 0 va precedido de `IF N=0 THEN GOTO <linea despues del NEXT>` (EXI210 20079-20337, tablas de largo variable).
 
 ## Estructura de rutinas
 - Una misma rutina de trim copiada 6 veces (1071, 3031, 3221, 3321, 3511) y otra sin usar (3800). Unificar con `GOSUB 3800` (entrada `TXT_TMP$`, salida `TXT_TRIM$`).

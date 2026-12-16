@@ -41,6 +41,19 @@ Caracteristicas BBj verificadas por documentacion oficial BASIS o por evidencia 
 | `FIND` con clave inexistente no mueve el puntero; `READ` lo deja en la siguiente | todas | documentacion oficial | FIND / READ Verb | |
 | `ERRMES(-1)` devuelve el ultimo mensaje de error | BBj | documentacion oficial | ERRMES - BBj | Incluye el texto de excepciones Java |
 | Sufijo `@` en clase Java = objeto en el PC del cliente | 8.00+ | documentacion oficial + probado | DECLARE Verb, MAE330 | `java.awt.Desktop@` abre archivos en el PC del usuario |
+| `ERR=*NEXT` salta al resto de la **linea siguiente**; `ERR=*PROCEED` sigue en la **misma linea** | 26.03 | probada en BBj local | `tools/bbj_probar.py` (2026-12-08) | Coincide con la doc; falta confirmar en 22.14 |
+| `FID(0)(1,1)`: cortar el resultado de una funcion | 26.03 | probada en BBj local | `tools/bbj_probar.py` (2026-12-08) | Cortar una expresion entre parentesis no: ver bbj-language.md seccion 8 |
+| Lineas fuera de orden o con numero repetido dan **error 20** al llegar a ellas (y `bbjcpl -N` las marca) | 26.03 | probada en BBj local | `tools/bbj_probar.py` (2026-12-08); ADQ140 2890 y 33665-33675 marcadas por `bbjcpl` | Refuerza la regla de numeracion ascendente |
+| `FOR I=1 TO 0` corre una vez; `SWITCH` con texto; `A$(3,-1)` = resto del texto; variable numerica sin asignar vale 0 | 26.03 | probada en BBj local | `tools/bbj_probar.py` (2026-12-08) | El FOR ya estaba probado en [prod] |
+| Variable cuyo nombre empieza con `FN` (`fNorm!`) | 26.03 | probada en BBj local (falla) | EXI210 19199; `bbj_probar` 2026-12-16 | No compila (error 20): BBj la toma como funcion `DEF FN`. Usar otro nombre |
+| `MKEYED f$,13,0,300` (largo de clave como numero) | 26.03 | probada en BBj local (falla) | EXI210 5685/5687; `bbj_probar` 2026-12-16 | El archivo queda con `0D` en el byte 2 del `FID` y todo `WRITE` da ERROR=2. Con `[1:1:13]` graba bien (patron ARE210 40020) |
+| `FID(canal)(9)` = ruta completa del archivo abierto | 26.03 | probada en BBj local | EXI210 5682 | Para crear archivos nuevos en la misma carpeta |
+| Grilla en edicion: Enter llega por `ON_GRID_ENTER_KEY` (no por `ON_GRID_SPECIAL_KEY`); F2=12, F3=13, F4=14 por `SPECIAL_KEY` | 26.03 (teclas F tambien 22.14) | traza en BBj local; F3/F4 en produccion | ARE210; ADQ160 6310 | Detalle en references/metacaracter-to-graphic-grid.md seccion 3 |
+| Row header (`getRowHeader()`): `ON_GRID_MOUSE_DOWN` y `setToolTipText` si; `ON_GRID_KEYPRESS` no (ERROR=17) | 26.03 | probada en BBj local | ARE210 | |
+| `setGridEditable(1)` vuelve editable una celda con `setCellEditable(f,c,0)`; bloquear con `setColumnEditable(c,0)` despues | 26.03 | observada en BBj local | ARE210; CON101/BAN210 | |
+| `.arc` `JUSTIFICATION` 8192/16384/32768 validos; 1 o 2 dan ERROR=17 `Invalid alignment` al crear la ventana | 26.03 | probada en BBj local | ARE210 | |
+| Ids de `ROWHEAD` repetidos entre dos grillas del `.arc` dan ERROR=29 al crear la ventana (igual que `COLUMNHEAD`) | 26.03 | probada en BBj local | EXI210 GRID 400/410 | El error no dice el control |
+| Leer un registro viejo con un campo mas al final lo deja vacio; `WRITE` mas largo que el registro da ERROR=1 | 26.03 | probada en BBj local | ARE210 | |
 
 ## Reglas de lenguaje probadas en produccion (proyecto de compras, 2026-11)
 Cada una se comprobo con el programa corriendo en el servidor del usuario. Su explicacion segun la documentacion esta en `references/bbj-language.md`.
@@ -58,7 +71,3 @@ Cada una se comprobo con el programa corriendo en el servidor del usuario. Su ex
 ## Politica
 - No promover una hipotesis a capacidad verificada sin fuente confiable.
 - Distinguir claramente evidencia de codigo vs documentacion oficial.
-| `ERR=*NEXT` salta al resto de la **linea siguiente**; `ERR=*PROCEED` sigue en la **misma linea** | 26.03 | probada en BBj local | `tools/bbj_probar.py` (2026-12-08) | Coincide con la doc; falta confirmar en 22.14 |
-| `FID(0)(1,1)`: cortar el resultado de una funcion | 26.03 | probada en BBj local | `tools/bbj_probar.py` (2026-12-08) | Cortar una expresion entre parentesis no: ver bbj-language.md seccion 8 |
-| Lineas fuera de orden o con numero repetido dan **error 20** al llegar a ellas (y `bbjcpl -N` las marca) | 26.03 | probada en BBj local | `tools/bbj_probar.py` (2026-12-08); ADQ140 2890 y 33665-33675 marcadas por `bbjcpl` | Refuerza la regla de numeracion ascendente |
-| `FOR I=1 TO 0` corre una vez; `SWITCH` con texto; `A$(3,-1)` = resto del texto; variable numerica sin asignar vale 0 | 26.03 | probada en BBj local | `tools/bbj_probar.py` (2026-12-08) | El FOR ya estaba probado en [prod] |
