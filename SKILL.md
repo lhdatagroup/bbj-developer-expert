@@ -100,7 +100,7 @@ Cuando el requerimiento sea agregar/modificar un campo con boton de ayuda:
 6. Al terminar, si hubo algo nuevo que aprender, ejecutar [capturar aprendizaje](./workflows/capture-learning.md) (rama de revision automatica).
 
 ### Si el requerimiento es pasar un programa de metacaracter a grafico
-Seguir [convertir de metacaracter a grafico](./workflows/convert-metacaracter-to-graphic.md) (clasifica el tipo de pantalla y fija las reglas) y, para mantenedores simples, la receta [metacaracter a grafico: mantenedor simple](./references/metacaracter-to-graphic-simple.md). El usuario entrega el programa en `metacaracter/pgms/`; se edita solo la copia en `pgms/` y se crea el `.arc` en `brc/esp/`, tomando como patron visual el programa grafico de referencia que el usuario indique. **No usar `BBTranslator`/`getTranslation`** (deprecado, no funciona en ningun sistema BBj de la empresa).
+Seguir [convertir de metacaracter a grafico](./workflows/convert-metacaracter-to-graphic.md) (clasifica el tipo de pantalla y fija las reglas) y, para mantenedores simples, la receta [metacaracter a grafico: mantenedor simple](./references/metacaracter-to-graphic-simple.md); para ingresadores con encabezado y grilla, [ingresador con grilla](./references/metacaracter-to-graphic-grid.md) (sin verificar en servidor). El usuario entrega el programa en `metacaracter/pgms/`; se edita solo la copia en `pgms/` y se crea el `.arc` en `brc/esp/`, tomando como patron visual el programa grafico de referencia que el usuario indique. **No usar `BBTranslator`/`getTranslation`** (deprecado, no funciona en ningun sistema BBj de la empresa).
 
 ## Base de conocimiento interna
 - Inventario de fuentes: [catalogo de programas](./knowledge/source-program-catalog.md)
@@ -116,7 +116,7 @@ Seguir [convertir de metacaracter a grafico](./workflows/convert-metacaracter-to
 | Leer o explicar un programa | [estructura de programas](./references/program-structure.md) | [convenciones de codigo](./references/coding-conventions.md), [lenguaje BBj](./references/bbj-language.md) |
 | Editar lineas numeradas, copiar o reutilizar un programa | [lecciones de mantenimiento](./references/maintenance-lessons.md) | [verificar numeracion y copias](./workflows/verify-numbering-and-copies.md) |
 | Pantalla grafica o `.arc` | [patrones de interfaz](./references/ui-patterns.md) | [estructura de programas](./references/program-structure.md) seccion 1 |
-| Metacaracter a grafico | [workflow de conversion](./workflows/convert-metacaracter-to-graphic.md) | [mantenedor simple](./references/metacaracter-to-graphic-simple.md) |
+| Metacaracter a grafico | [workflow de conversion](./workflows/convert-metacaracter-to-graphic.md) | [mantenedor simple](./references/metacaracter-to-graphic-simple.md) o [ingresador con grilla](./references/metacaracter-to-graphic-grid.md) |
 | Archivos keyed / MKEYED | [lenguaje BBj](./references/bbj-language.md) seccion 7 | [archivos y datos](./references/file-io-patterns.md) |
 | Integracion con el ERP externo | [ventas](./references/sales-integration-defontana.md) o [compras](./references/purchases-integration-defontana.md) | [trampas frecuentes](./references/bbj-pitfalls.md) (HTTP) |
 | Algo que no esta en los programas ni en las referencias | `tools/bbj_doc.py` y [documentacion oficial](./references/bbj-official-docs.md) | [compatibilidad por version](./references/version-compatibility.md) contra BBj 22.14 |
@@ -133,6 +133,7 @@ Seguir [convertir de metacaracter a grafico](./workflows/convert-metacaracter-to
 - [Archivos y acceso a datos](./references/file-io-patterns.md)
 - [Patrones de interfaz .arc](./references/ui-patterns.md)
 - [Metacaracter a grafico: mantenedor simple](./references/metacaracter-to-graphic-simple.md)
+- [Metacaracter a grafico: ingresador con grilla (tipo 2)](./references/metacaracter-to-graphic-grid.md): Enter y teclas de la grilla en edicion, ayudas desde una celda, dos grillas en un `.arc`
 - [Compatibilidad por version](./references/version-compatibility.md)
 - [Preguntas pendientes](./references/unresolved-questions.md)
 - [Trampas frecuentes de BBj](./references/bbj-pitfalls.md): sintaxis, tipos, E/S, HTTP

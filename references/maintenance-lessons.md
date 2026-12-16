@@ -33,6 +33,9 @@ Lecciones de trabajo aprendidas al modificar programas del usuario: como editar 
 - **Comparar strings de distinto largo nunca calza:** ACT110 19900 (RESTAUNI) compara 43 caracteres contra una clave de orden de 34; nunca coincide y la rutina nunca resta. Al revisar una comparacion de claves, contar el largo de ambos lados. *(analisis de codigo, sin prueba aislada)*
 - **Insertar una linea con un script puede dejarla fuera de orden:** un script inserto un `REM` en la posicion de la linea siguiente y quedo `1087` despues de `1088`; `tools/check_bbj_numbering.py` lo detecto. Correr siempre el verificador despues de editar con scripts.
 
+### Diagnosticar eventos de pantalla (agregado 2026-12-16)
+- Cuando no se sabe en que orden llegan los eventos (grilla, ayudas): subrutina **temporal** que acumula cada evento con `java.lang.System.currentTimeMillis()` y reescribe un archivo de texto (`ERASE`/`STRING`/`WRITE RECORD`), **solo en la copia local**, y quitarla antes de entregar (ver "Depuracion olvidada" en [trampas](./bbj-pitfalls.md)). Asi se descubrio que el Enter llega por `ON_GRID_ENTER_KEY` y puede llegar segundos despues (ARE210).
+
 ## Reutilizar programas, copias y variantes
 
 ### Reutilizar y modificar programas existentes (agregado 2026-12-02)

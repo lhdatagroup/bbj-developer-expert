@@ -7,10 +7,10 @@ El usuario entrega un programa BBj que corre en **metacaracteres** (pantalla de 
 | Tipo | Ejemplos | Estado en la skill |
 |---|---|---|
 | 1. Mantenedor/ingresador **simple** (campos en cadena, un registro a la vez) | MAE330, MAE420 | **Documentado**: `references/metacaracter-to-graphic-simple.md` |
-| 2. Mantenedor/ingresador **complejo** (grillas, totales, funciones mas elaboradas) | orden de compra, registro de facturas (ADQ160, CON214) | PENDIENTE: hay patrones de grilla en `references/ui-patterns.md`, falta documentar la conversion |
+| 2. Mantenedor/ingresador **complejo** (grillas, totales, funciones mas elaboradas) | orden de compra, registro de facturas (ADQ160, CON214) | **Documentado, sin verificar en servidor**: `references/metacaracter-to-graphic-grid.md` (ingresador encabezado + grilla, ARE210/EXI210) |
 | 3. **Informes y reportes** (ventanas de listado, impresion, Excel) | listados | PENDIENTE (en el tipo 1 solo se conecto el listado existente al boton Imprimir) |
 
-Primero clasificar la pantalla. Si es tipo 2 o 3, decirlo al usuario: la receta aun no esta documentada y hay que construirla con el, anotando lo aprendido aqui.
+Primero clasificar la pantalla. Tipo 2: seguir la receta de grilla y avisar que aun no se probo completa en el servidor. Tipo 3: decirlo al usuario: la receta aun no esta documentada y hay que construirla con el, anotando lo aprendido aqui.
 
 ## Reglas del trabajo (acordadas por el usuario)
 1. Copiar `metacaracter/pgms/X.bbj` a `pgms/X.bbj`. **Editar solo la copia de `pgms/`**; `metacaracter/` no se toca nunca.

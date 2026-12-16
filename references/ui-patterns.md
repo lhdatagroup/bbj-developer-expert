@@ -43,7 +43,16 @@ Pasar datos por el parametro de `ENTER` (`LLAMADA$`): clave + anio. La hija rell
 
 ### Dos grillas en lugar de una
 Si una misma grilla sirve para un listado ordenable y para un detalle, el orden del listado desarma el detalle. Solucion: una **segunda grilla oculta** (otro id) para el detalle, y una variable que apunte a la grilla activa. Asi las rutinas que dibujan el detalle no cambian.
-- En el `.arc`, el id de `COLUMNHEAD` debe ser **unico por grilla**. Duplicarlo da `ERROR=29 (Duplicate ID)`.
+- En el `.arc`, los ids de `COLUMNHEAD` **y de `ROWHEAD`** deben ser **unicos por grilla**. Duplicarlos da `ERROR=29 (Duplicate ID)` al crear la ventana, sin decir que control (`ROWHEAD`: 26.03 local, EXI210). Al copiar una grilla cambiar los dos.
+
+### Grilla editable, teclas y secciones (ingresador tipo 2)
+El flujo de captura en grilla (EDIT_STOP + startEdit, Enter vacio, `ENTER_KEY` atrasado, ayudas F3, row header, columnas bloqueadas) esta en [ingresador con grilla](./metacaracter-to-graphic-grid.md). Resumen de reglas sueltas (26.03 local):
+- El Enter en edicion llega por `ON_GRID_ENTER_KEY`, no por `ON_GRID_SPECIAL_KEY` (la doc dice lo contrario; manda la traza).
+- Row header: `ON_GRID_MOUSE_DOWN` y tooltip si, `ON_GRID_KEYPRESS` no (ERROR=17). Tooltip por columna: `Grid!.setToolTipText(col,texto)` (BBj 9.00+).
+- `Grid!.focus()` antes de `setSelectedCell`/`startEdit` al volver de una ayuda.
+- `.arc`: `JUSTIFICATION` validos 8192/16384/32768; 1 o 2 dan ERROR=17 `Invalid alignment`.
+- En el Mac, `FONT "Microsoft Sans Serif" 11, Bold` del `.arc` no se ve en negrita; forzar con `SysGui!.makeFont("Sans Serif",11,SysGui!.BOLD)` (solo afecta la prueba local).
+- Secciones sin `BBjTabCtrl`: botones y `setVisible(0/1)` sobre controles `INVISIBLE` (MAE330 en servidor, EXI210 local).
 
 ### Totales fuera de la grilla
 Poner la fila de totales dentro de la grilla la mezcla con el orden por columna. Mostrar los totales en un `STATICTEXT` aparte, actualizado con `PRINT(GUI)'TITLE'(id,texto)`.

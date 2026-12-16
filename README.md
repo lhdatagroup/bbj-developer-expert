@@ -26,7 +26,7 @@ Funciona como skill de Claude Code. La carpeta real es `.bob/skills/bbj-develope
 | **Proponer** | Plan, riesgos y pruebas antes de implementar. Implementa de forma minima y localizada solo tras la aprobacion. |
 | **Numeracion** | Usa la numeracion interna de lineas BBj como referencia principal y mantiene su orden y los destinos de `GOTO`/`GOSUB`. |
 | **Ayudas de maestro** | Trata los campos con ayuda como cambios que dependen del `.arc`, del `.bbj` y del formato del archivo maestro. |
-| **Convertir** | Pasa programas de metacaracter a grafico conservando la logica de negocio. Documentado el tipo "mantenedor simple"; faltan mantenedores complejos (grillas) e informes. |
+| **Convertir** | Pasa programas de metacaracter a grafico conservando la logica de negocio. Documentados el "mantenedor simple" (probado en servidor) y el "ingresador con grilla" (probado en BBj local, falta servidor); faltan los informes. |
 | **Integrar** | Documenta la integracion con un ERP externo (compras y ventas, incluidas guias de despacho y notas de credito/debito) y las trampas frecuentes de BBj. |
 | **Aprender** | Cada tarea puede dejar una nota nueva. Llega por rama de revision y nada entra a `master` sin revision humana. |
 

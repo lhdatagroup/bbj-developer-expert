@@ -108,7 +108,8 @@ Opciones de E/S (cualquier orden): `ERR=`, `END=`, `DOM=`, `KEY=`, `KNUM=`, `IND
 - Terminadores de campo: `$0A$` (el que agrega `WRITE`), `$00$`, `$0D$`, `$1C$`-`$1F$`. `READ RECORD` trae el registro entero en un string ([prod]: campos separados por `$0A$`).
 - `CLOSE (ch)` de un canal ya cerrado **no da error** sin `ERR=`; con `ERR=linea` salta a esa linea. El canal 0 no se cierra.
 - `OPEN (ch,ERR=lin)"ARCHIVO"`; `MODE="O_RDONLY"` abre solo lectura. `ERASE archivo` falla si esta abierto (en la mayoria de sistemas).
-- `MKEYED nombre,largo_clave,registros,largo_registro`: clave de 1 a 120, registro de 0 a 32767 bytes; `registros=0` = crecimiento dinamico. Varias claves: `[campo:offset:largo]` por clave (hasta 16).
+- `MKEYED nombre,largo_clave,registros,largo_registro`: clave de 1 a 120, registro de 0 a 32767 bytes; `registros=0` = crecimiento dinamico. Varias claves: `[campo:offset:largo]` por clave (hasta 16). **Ojo:** en 26.03 local la forma con largo numerico (`MKEYED f$,13,0,300`) dejo un archivo en el que todo `WRITE` da ERROR=2, y con segmento `[1:1:13]` grabo bien: usar segmento (ver [trampas](./bbj-pitfalls.md), "Archivos keyed").
+- `FID(canal)(9)` trae la ruta completa del archivo abierto (26.03 local): sirve para crear un archivo nuevo en la misma carpeta.
 - Ante un error de E/S no suponer nada del estado del archivo ni de las variables leidas.
 - Al abrir un canal el puntero queda en la **clave mas baja**; en un archivo vacio, en fin de archivo. `IND()` da la posicion actual.
 - Recorrido documentado con `KEY()`: `READ (1,KEY="",DOM=*NEXT)` y luego `K$=KEY(1,END=fin); READ (1); GOTO ...`: el `END=` lo toma `KEY()` (que da error 2 primero), por eso el `READ` no lo necesita (doc `usr/Files/accessing_files_positioning_the_pointer.htm`).

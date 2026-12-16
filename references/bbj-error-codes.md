@@ -71,7 +71,12 @@ En referencias vistas aparecen rutinas de error que retornan JSON en servlets y 
 | Sintoma | Causa | Arreglo |
 |---|---|---|
 | ERROR=17 `No control with id N in context 0` | Contexto de ventana cambiado antes de un `CALL` a otra pantalla | No tocar el contexto antes del CALL; guardar y restaurar |
-| ERROR=29 `Duplicate ID` al crear una ventana | Id de `COLUMNHEAD` repetido en el `.arc` | Id unico por grilla |
+| ERROR=29 `Duplicate ID` al crear una ventana | Id de `COLUMNHEAD` o `ROWHEAD` repetido en el `.arc` | Ids unicos por grilla |
+| ERROR=2 en todo `WRITE` a un archivo recien creado | `MKEYED` con el largo de clave como numero (26.03 local) | Crear con segmento `[1:1:largo]` |
+| ERROR=1 en el `WRITE` tras agregar un campo | Registro mas largo que el largo del MKEYED (26.03 local) | Medir el largo antes de agregar |
+| ERROR=17 `Invalid alignment` al crear la ventana | `JUSTIFICATION` 1 o 2 en el `.arc` (26.03 local) | 8192/16384/32768 |
+| ERROR=17 al registrar `ON_GRID_KEYPRESS` en el row header | El row header no acepta ese evento (26.03 local) | Atender la tecla en la grilla principal |
+| ERROR=20 en una linea con `fNorm!` | Nombre que empieza con `FN` (26.03 local) | Otro nombre |
 | ERROR=43 `Mask is empty` | Mascara de `STR(x:M$)` sin definir | Definir al inicio |
 | ERR=27 al mostrar una factura exenta | Lista de impuestos vacia + `RETURN` desde una rutina atrapada por `SETERR` | Guardas contra listas vacias y `GOTO` al cierre |
 | La clave llegaba mas larga de lo esperado y la pantalla hija la descartaba | Una operacion devolvia mas campos y se tomaba "todo lo que sigue" | Cortar en el primer separador `CHR(9)` |
