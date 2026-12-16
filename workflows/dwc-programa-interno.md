@@ -32,8 +32,10 @@ Un error que ya venia en el original se informa aparte; no se corrige de paso.
    de la barra. Titulos de columnas por codigo. Modelo: `MAE102` 51000.
 6. **Iconos viejos:** `REM` en los `setImage` de los botones.
 7. **Acomodo:** `CALL "DWC_VISTA.bbj"` cuando ya existen todos los controles, incluidos los `addMenuButton`.
-8. **Totales:** tarjetas y pestanas Tabla / Grafico con `DWC_TARJETAS`, refrescadas al cargar, recalcular y limpiar. Si
-   habia boton Graficar, va como `oculto`: la pestana lo reemplaza.
+8. **Totales y grafico:** tarjetas y pestanas Tabla / Grafico con `DWC_TARJETAS`, refrescadas al cargar, recalcular y limpiar.
+   El grafico va con vistas (`G|S`, `G|B`, `G|A`), escala, detalle por mes al pasar el mouse y resumen: nunca barras sin
+   cifras. Las vistas se eligen segun el dato y se muestran en la propuesta del paso 2. Si habia boton Graficar, va como
+   `oculto`: la pestana lo reemplaza.
 9. **Imprimir:** dos opciones con `DWC_ELIGE`; la clasica queda intacta. El reporte nuevo lee en canales y variables
    propias y llama a `DWC_REPORTE`. Hacerlo tambien en las ventanas secundarias que impriman.
 10. **Excel:** fuera `java.awt.Desktop ... open`; descarga el `GEXCEL` web.
@@ -54,7 +56,7 @@ Un error que ya venia en el original se informa aparte; no se corrige de paso.
 - [ ] Cada lupa, con el campo vacio y con dato cargado
 - [ ] Cada doble clic en grillas
 - [ ] Segundas ventanas: abren, funcionan y Salir vuelve
-- [ ] Tabla / Grafico
+- [ ] Tabla / Grafico: cada vista, el detalle al pasar el mouse, y que cierre con lo que dicen las tarjetas
 - [ ] Imprimir > Preview clasico llega al mismo PDF
 - [ ] Imprimir > Reporte nuevo, con cifras cruzadas contra el archivo o el preview clasico
 - [ ] Cancelar pide el periodo; con otro periodo carga los datos de ese periodo

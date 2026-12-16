@@ -25,7 +25,8 @@ sistema. Codigo de referencia: `lhdatagroup/bellavista_github`, carpeta `dwc/`. 
 | Texto secundario | `#64788c` |
 | Bordes / fondo suave | `#e3eaf2` / `#f1f5f9` |
 | Seleccion suave | `#e8f1f9` con borde `#cfe0ef` |
-| Serie secundaria / tercera tarjeta / negativos en reportes | `#93b4d1` / `#d08a2e` / `#b42318` |
+| Segunda serie en graficos / negativos en graficos / negativos en reportes | `#b97718` / `#c2453a` / `#b42318` |
+| Bordes de la primera y tercera tarjeta | `#93b4d1` / `#d08a2e` |
 
 ## Piezas (`dwc/publicos/`)
 Cada una documenta sus parametros en los `REM` iniciales. Todo lo visual va detras de `INFO(3,6)="6"`.
@@ -60,13 +61,30 @@ Elementos separados por `|`, en el orden en que se ven: `id;rol;valor;extra`.
 | `oculto` | `220;oculto` | Existe para la logica y no se ve. El `GROUPBOX` de la barra va asi: `DWC_ESTILO` lo necesita |
 
 ## DATOS$ de DWC_TARJETAS
-Lineas separadas por `$0A$`:
+Lineas separadas por `$0A$`; valores separados por coma, uno por punto del eje.
 ```
-T|Debito|5,233,070,224          una tarjeta: titulo y valor ya formateado
-V|Seleccione una cuenta         grafico vacio con ese texto
-E|Enero,Febrero,Marzo           puntos del eje
-S|Saldo mes|#2f6f9f|1,-2,3      una serie: nombre, color, valores
+T|Debito|5,233,070,224                 una tarjeta: titulo y valor ya formateado
+V|Seleccione una cuenta                grafico vacio con ese texto
+E|Enero,Febrero,Marzo                  puntos (hasta 24; en el eje salen 3 letras)
+I|Credito|1,2,3                        fila del detalle que sale al pasar el mouse por un punto
+J|Acumulado|1,2,3                      igual, mostrando la suma acumulada
+G|S|Saldo del mes|mas debito|mas credito|Mejor mes|Peor mes|1,-2,3
+G|B|Debito y credito|Debito~#2f6f9f~1,2,3|Credito~#b97718~3,2,1
+G|A|Acumulado|Saldo~#2f6f9f~1,-2,3
 ```
+Cada linea `G` es una vista, con botones para cambiar entre ellas:
+- `S` barras con signo: azul `#2f6f9f` positivo, rojo `#c2453a` negativo, dos leyendas, linea de promedio y resumen arriba
+  (mes mas alto y mas bajo entre los que tienen movimiento, promedio, meses en positivo).
+- `B` barras por serie (hasta 4), con el maximo de cada serie rotulado.
+- `A` lineas: recibe los valores de cada mes y los acumula (hasta 4 series).
+
+Un grafico de un programa nuevo sale asi desde el principio, no con barras sin cifras: elegir las vistas que respondan
+algo sobre ese dato (el mes a mes, sus componentes o la comparacion, y el acumulado). Modelos: `MAE102` 51485-51488
+(debito / credito) y `MAE101` 42100-42106 (periodo anterior / actual). Si el programa tiene una tarjeta "Diferencia",
+la vista de diferencia usa el mismo signo que la tarjeta.
+
+El cambio de vista y el detalle al pasar el mouse son solo CSS (radios con `:has()` y `:hover` en el SVG, en `DWC_VISTA`
+0901-0909): no hace falta JavaScript ni eventos en el programa.
 
 ## JSON$ de DWC_REPORTE
 - Listado cualquiera:

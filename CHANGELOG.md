@@ -2,6 +2,10 @@
 
 Que cambio en la skill, por version (archivos, estructura, herramientas). El conocimiento BBj que cambia y su evidencia se registra ademas en `knowledge/knowledge-change-log.md`.
 
+## [0.10.1] - 2026-12-16
+### Changed
+- Graficos DWC con vistas, detalle por mes y resumen: formato nuevo de `DWC_TARJETAS` en `references/dwc-patron.md` y paso correspondiente en `workflows/dwc-programa-interno.md`.
+
 ## [0.10.0] - 2026-12-16
 ### Added
 - Version web (DWC): `workflows/dwc-sistema-nuevo.md` (portada, login, menu y estructura), `workflows/dwc-programa-interno.md`, `references/dwc-patron.md` y `references/dwc-trampas.md`. Desde Bellavista (`bellavista_github`, carpeta `dwc/`), probado en BBj 26.03 local; sin probar en 22.14.
