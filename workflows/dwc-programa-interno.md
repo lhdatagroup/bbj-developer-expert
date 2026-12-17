@@ -37,7 +37,8 @@ Un error que ya venia en el original se informa aparte; no se corrige de paso.
    cifras. Las vistas se eligen segun el dato y se muestran en la propuesta del paso 2. Si habia boton Graficar, va como
    `oculto`: la pestana lo reemplaza.
 9. **Imprimir:** dos opciones con `DWC_ELIGE`; la clasica queda intacta. El reporte nuevo lee en canales y variables
-   propias y llama a `DWC_REPORTE`. Hacerlo tambien en las ventanas secundarias que impriman.
+   propias y llama a `DWC_REPORTE`. Hacerlo tambien en las ventanas secundarias que impriman. Si el codigo es
+   jerarquico, el reporte va con grupos para contraer y expandir (`arbol`, ver `dwc-patron.md`).
 10. **Excel:** fuera `java.awt.Desktop ... open`; descarga el `GEXCEL` web.
 11. **Cancelar vuelve a pedir el periodo:** limpiar, cerrar todos los archivos abiertos, `PERIODO$=""` y llamar a la rutina
     que ya pide el periodo y abre archivos (`MAE102` `DWC_CANCELAR`, 51890). No meterlo en `LIMPIA_PANTALLA` si esa rutina

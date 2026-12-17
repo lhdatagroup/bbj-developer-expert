@@ -91,6 +91,16 @@ El cambio de vista y el detalle al pasar el mouse son solo CSS (radios con `:has
   `{"empresa","titulo","periodo","fecha","columnas":[["Producto","t"],["Debe","r"],["Total","n",1]],"filas":[[...]]}`
   `t` texto, `r` texto alineado a la derecha, `n` numero, `n,1` numero con fila de Total.
 - Cuentas por mes, anterior contra actual: `secciones` + `filas` con 12 montos (ver `MAE101` 46030 en adelante).
+- **Grupos con contraer y expandir.** Todo reporte con codigo jerarquico los lleva (flecha por grupo, `Expandir todo` /
+  `Contraer todo`, e Imprimir saca lo que se ve):
+  - La forma `secciones` los trae solos.
+  - El listado con columnas los activa con `"arbol":{}`. La columna 1 es el codigo (se agrupa por prefijo, sin puntos ni
+    espacios) y la 2 el nombre. Las columnas `n` se suman en el grupo (propio + hijos) y, si el padre tiene monto
+    grabado directo, sale aparte como `Movimiento directo`. Pasar esas columnas con `STR(x)` crudo, sin mascara, y
+    cada fila solo con sus montos propios (ver `MAE103` 51470 y 51505).
+  - Sin montos, `"arbol":{"cuenta":1}` muestra cuantas cuentas tiene cada grupo (ver `MAE102` 51740).
+  - Antes de sumar, leer el archivo y confirmar que los padres no tengan ya grabada la suma de sus hijos.
+  - Un listado sin jerarquia (movimientos de una cuenta) va sin `arbol`.
 - Escapar textos: fuera de 32-126, comillas, `\` y `<` van como `\u00XX` (rutina `DWC_JSON` de `MAE102`).
 
 ## Ventana sin .arc

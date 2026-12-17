@@ -2,6 +2,10 @@
 
 Que cambio en la skill, por version (archivos, estructura, herramientas). El conocimiento BBj que cambia y su evidencia se registra ademas en `knowledge/knowledge-change-log.md`.
 
+## [0.10.2] - 2026-12-16
+### Changed
+- Reportes DWC con grupos para contraer y expandir: opcion `arbol` de `DWC_REPORTE` en `references/dwc-patron.md` y regla en `workflows/dwc-programa-interno.md`.
+
 ## [0.10.1] - 2026-12-16
 ### Changed
 - Graficos DWC con vistas, detalle por mes y resumen: formato nuevo de `DWC_TARJETAS` en `references/dwc-patron.md` y paso correspondiente en `workflows/dwc-programa-interno.md`.
